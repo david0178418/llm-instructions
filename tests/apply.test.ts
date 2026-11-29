@@ -8,6 +8,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 
 const SOURCE = realpathSync(join(import.meta.dir, ".."));
+const bundledSkillNames = readdirSync(join(SOURCE, "skills")).filter(function (name) {
+	return existsSync(join(SOURCE, "skills", name, "SKILL.md"));
+}).sort();
 class Fixture {
 	readonly base = realpathSync(mkdtempSync(join(tmpdir(), "llm-instructions-test-")));
 	readonly repo = join(this.base, "repo with spaces");
@@ -472,15 +475,9 @@ test("existing version-1 state supports updates, conflicts, exact backups, and c
 	expect(readFileSync(join(fixture.home, ".local/state/llm-instructions/state.json"), "utf8")).toBe(JSON.stringify({
 		version: 1, entries: {
 			[instruction]: { kind: "instruction", content: "Shared instructions.\n" },
-			[join(fixture.home, ".agents/skills/goal-planning")]: {
-				kind: "skill", target: join(fixture.repo, "skills/goal-planning"),
-			},
-			[join(fixture.home, ".agents/skills/project-delivery")]: {
-				kind: "skill", target: join(fixture.repo, "skills/project-delivery"),
-			},
-			[join(fixture.home, ".agents/skills/sync-agent-config")]: {
-				kind: "skill", target: join(fixture.repo, "skills/sync-agent-config"),
-			},
+			...Object.fromEntries(bundledSkillNames.map(function (name) {
+				return [join(fixture.home, ".agents/skills", name), { kind: "skill", target: join(fixture.repo, "skills", name) }];
+			})),
 		},
 	}, null, 2) + "\n");
 	const journal = recovery(update.stdout);
@@ -507,7 +504,7 @@ test("deployment and bun run apply require neither Python nor installed packages
 test("all harnesses install in native personal locations", function () {
 	fixture.run(["--harness", "codex", "--harness", "claude", "--harness", "grok"]);
 	for (const root of [".agents", ".claude", ".grok"]) {
-		for (const name of ["sync-agent-config", "goal-planning", "project-delivery"]) {
+		for (const name of bundledSkillNames) {
 			expect(readlinkSync(join(fixture.home, root, "skills", name))).toBe(join(fixture.repo, "skills", name));
 		}
 	}

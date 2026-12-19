@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Quality"
+  short_description: "Build and review games to a commercial quality bar"
+  default_prompt: "Use $game-quality to take this game through playtesting, polish and independent review for the requested platforms."

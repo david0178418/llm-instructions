@@ -1,0 +1,54 @@
+# Platform checks
+
+Exercise the primary input on a fresh profile first. Include title, settings, setup, naming, tutorial, play, pause, upgrades, results, retry, save and return wherever present. Look for the first point that forces another device. Repeat the journey on each required input. Share game rules while adapting the interaction. For example, a map can snap between locations on a pad, respond to direct clicks on desktop and pan under a finger on mobile.
+
+## Couch and controller
+
+- Inspect a TV-shaped view at couch scale, including 1280×720. Limit dense panels, put the objective and immediate threat where they read in motion, keep text clear of the edges and scroll focused rows into view. Check the smallest prompt and longest real label while the scene behind them moves.
+- Give each screen obvious initial focus, predictable D-pad and stick movement, visible selection, consistent confirm, back and pause, and a way out. Restore focus after closing a panel. Provide controller text entry or selectable alternatives when required. Test the last item in a long list and the first action after returning.
+- Map frequent chords to controls usable while steering and aiming. Tune dead zones, acceleration and repeat rates. Check a drifting stick, held confirm through a transition, trigger release, simultaneous movement and fire, and disconnect while playing. Reconnect without stale actions or switching player ownership.
+- Offer fullscreen in the natural settings or play flow when supported. Test entry and exit. If a browser demands a separate gesture for audio or fullscreen, explain the gesture, keep play available and report any device needed.
+
+## Desktop
+
+- Make clickable choices behave as they look. Support direct selection, hover, scrolling, shortcuts and keyboard navigation as appropriate. Show the active bindings and provide a reliable cancel and pause path.
+- Check pointer alignment after resize, zoom, letterboxing and fullscreen changes. Keep HUD overlays from stealing aim or clicks. Try multiple mouse buttons, dragging out of bounds, losing focus while firing and returning. Respect the game's aiming rules when changing input modes.
+
+## Touch
+
+- Compose for hands. Put movement and frequent actions within reach of opposite thumbs, away from critical play, safe areas and browser chrome. Prefer direct manipulation for boards and maps. Keep controls large and separated, including pause and confirm. Remove hover dependencies.
+- Exercise actual multi-pointer paths, including move plus action, sliding off, cancellation and release in either order. Preserve intentional menu scrolling while preventing gestures from moving the page during play.
+- Try a narrow phone and a short landscape viewport (e.g. 320×568 and 568×320), a typical phone and a tablet as relevant. Rotate mid-action. Check overlays with long content, the onscreen keyboard, changing viewport height and performance during the busiest scene. Respect a requested orientation.
+
+## Mixed devices
+
+Switch during a menu and during play. Change hints on meaningful input, ignoring idle drift and synthetic mouse events after touch. Preserve selection and clear stale holds on pause or focus loss. Keep touch overlays off the TV layout. For local multiplayer, test joining, simultaneous actions and reconnection per player.
+
+## Optional simulated browser pad
+
+Prefer the project's existing input harness. Otherwise load [gamepad.js](../scripts/gamepad.js) into an isolated test page before navigation. In Playwright, let `skillDir` be the absolute directory containing this skill's `SKILL.md`.
+
+```js
+await page.addInitScript({ path: skillDir + '/scripts/gamepad.js' });
+await page.goto(gameUrl);
+// Wait for the game to start polling, then sample each state across game ticks.
+const tick = function () {
+	return page.evaluate(() => new Promise(resolve => {
+		requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+	}));
+};
+const pad = async function (buttons = [], axes = [0, 0, 0, 0]) {
+	await page.evaluate(([buttons, axes]) => window.testPad.set(buttons, axes), [buttons, axes]);
+	await tick();
+};
+await pad([0]); // South face button
+await pad();    // Release before the next press
+// Assert the expected screen before continuing.
+await pad([7], [0.8, 0, 0, -1]); // Move right, aim up, hold right trigger
+await page.evaluate(() => window.testPad.disconnect());
+await tick();
+// Verify the game paused or cleared held actions before reconnecting.
+await pad();    // Reconnect at neutral
+```
+
+Each set replaces the full state. Standard button indices are digital. The four axes are left X/Y and right X/Y. Supply an optional third argument to `set` and the same index to `disconnect` for slots 0–3. Use the game's step function instead of animation frames for a paused test clock. Assert observed game state after each action. The helper simulates polling and connection events only. It cannot establish trusted browser activation, rumble, latency or physical comfort.

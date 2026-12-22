@@ -1,0 +1,4 @@
+interface:
+  display_name: "Steam Release"
+  short_description: "Verify Steam builds, delivery and controller behavior"
+  default_prompt: "Use $steam-release to trace this Steam build from CI to the installed client and diagnose any mismatch."

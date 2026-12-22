@@ -1,0 +1,35 @@
+# Paired gameplay experiments
+
+## Establish a baseline
+
+- Name the hypothesis and a result that would contradict it. Pick the main outcome before inspecting results. Add a cost or failure measure, such as repairs after a win. Set a common time limit and count timeouts separately. Preserve losses, stalls and failed starts in the evidence.
+- Check when the game clears the outcome. To measure who lands the first hit, stop at first impact or record the event as it happens. A fixed five-second replay can enter the next exchange and clear the hit flag, making the faster tactic look worse.
+- Prefer existing scenario builders and game rules. Use disposable profiles. Record build, map, seed, difficulty, equipment, starting resources, policy, input cadence and time step. Recreate clean state for each run. Replay an identical case twice to detect nondeterminism and leaked state.
+- Compare one difference at a time. For a strategy question use the same build with two input policies. For a patch use the same policy across both builds. Start from the same snapshot or verify initial state equivalence. When generation itself changes, pair by the original setup and report which generated differences are intended. Random streams can diverge after different actions even with identical seeds.
+- Model what a player could observe. Specify reaction delay, aiming error and limits on simultaneous actions. Separately label any idealized controller used to explore the ceiling. A mirror matchup may need swapped sides to expose spawn advantage.
+- Include representative early, typical and late cases plus suspected boundaries. Enumerate small rosters or travel graphs when practical. For larger spaces preselect a varied sample, justify coverage and reserve fresh cases for confirmation. Keep deliberately difficult examples separate from representative samples. Repeated frames or retries on one map do not supply independent maps.
+
+## Compare exports
+
+Use a short game-specific adapter to run the real simulation and emit two JSON Lines files outside the repo. One file represents each policy or build. Each line records a single boolean or finite numeric outcome. Use stable scenario labels for fixed conditions, strings for seeds and consistent units in metric names. Encode deterministic cases with a case ID as the seed. Include a failure flag when an outcome such as completion time is undefined. Compare conditional metrics separately on an explicitly labeled common subset and disclose exclusions.
+
+For example, for each run the adapter might emit the following records.
+
+```jsonl
+{"scenario":"tier-8/standard","seed":"27","metric":"extracted","value":true}
+{"scenario":"tier-8/standard","seed":"27","metric":"squad losses","value":1}
+```
+
+With the skill directory in `skillDir`, compare the two exports. Run again with baseline repeat data to check reproducibility.
+
+```sh
+bun "$skillDir/scripts/compare.ts" "$work/baseline.jsonl" "$work/candidate.jsonl"
+```
+
+The tool matches by scenario, metric and seed regardless of row order. It rejects empty, duplicate, non-finite, mixed-type and unmatched data. It cannot detect a case omitted from both files. Reconcile counts against the planned sample. A zero exit means a valid comparison. Inspect results for changes.
+
+## Read the result
+
+- For booleans report the count of true outcomes over total and both directions of change. True may mean a failure such as being stranded. Ten new wins can hide nine new losses. Replay reversals before recommending a trade. For numbers inspect paired changes, their spread and the seeds at both ends. A positive cost change can be bad.
+- A paired sample describes those conditions. If estimating beyond it, define the population and sampling assumptions. For independent sampled maps, resample whole paired maps together using established statistical tooling. For correlated encounters, keep whole campaigns together. Avoid population estimates from selected examples or a single scripted strategy.
+- For tuning, rerun the original case, neighboring tiers, alternative tactics and held-out cases. Confirm unrelated modes still behave as intended. If results depend on one setup, narrow the conclusion and give the owner a short playtest that could resolve it.

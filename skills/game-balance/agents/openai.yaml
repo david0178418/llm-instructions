@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Balance"
+  short_description: "Measure difficulty, counterplay and progression"
+  default_prompt: "Use $game-balance to find where player decisions change outcomes and which difficulty spikes warrant tuning."

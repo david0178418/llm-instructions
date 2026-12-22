@@ -58,6 +58,23 @@ For each selected harness, the script copies shared instructions followed by a n
 
 Each custom skill directory is linked individually. Store source skill directories directly in this repository; symlinked source directories are rejected. Adding or renaming a skill requires applying again; edits inside an already-linked skill are visible directly through its link. Recorded obsolete links are removed only when their normalized link paths still match the recorded targets. Changed links block application rather than being deleted, even when they resolve to the same contents through another symlink.
 
+## Choosing a skill
+
+| Request | Skill |
+| --- | --- |
+| Evaluate a difficulty spike, player counterplay or an economy | [game-balance](skills/game-balance/SKILL.md) |
+| Review a complete game or compare the same action before and after a change | [game-quality](skills/game-quality/SKILL.md) |
+| Study Steam bestsellers or assess a niche | [steam-market-research](skills/steam-market-research/SKILL.md) |
+| Improve a store listing | [steam-store-page](skills/steam-store-page/SKILL.md) |
+| Verify a Steam build, diagnose an install or investigate controller input | [steam-release](skills/steam-release/SKILL.md) |
+| Turn a goal into agreed work or prepare a handoff for another conversation | [goal-planning](skills/goal-planning/SKILL.md) |
+| Carry an authorized change through review and delivery | [project-delivery](skills/project-delivery/SKILL.md) |
+| Apply or verify this checkout's configuration | [sync-agent-config](skills/sync-agent-config/SKILL.md) |
+
+The balance and Steam helpers use Bun's built-in APIs. Matched game capture uses the game's Playwright installation and a browser. Pixel checks and video export use FFmpeg. These optional tools run only when requested by a workflow. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
+
+## Discovery and compatibility
+
 These are native personal discovery locations: [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load), and [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). The global instructions describe when to use a skill; they do not prescribe path searches or discovery fallbacks.
 
 When upgrading from the old Codex destination, application first plans links in `~/.agents/skills/` and removal of recorded links under the selected Codex configuration's `skills/` directory. Only unchanged links recorded in deployment state are removed. Untracked links, `.system`, native plugins, and unrelated files remain untouched. A changed legacy link, redirected legacy directory, or collision at the native destination blocks all changes. Dry run reports the migration before it is applied.

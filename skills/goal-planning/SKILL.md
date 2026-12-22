@@ -1,11 +1,13 @@
 ---
 name: goal-planning
-description: Discuss broader project goals, propose reviewable batches, and prepare GitHub tickets after batch approval. Does not authorize implementation.
+description: Discuss broader project goals, propose reviewable batches, prepare approved GitHub tickets, or turn decisions into a handoff for another implementer or conversation. Does not authorize implementation.
 ---
 
 # Goal Planning
 
 Use for turning a broader goal into agreed, independently reviewable work. Follow global authorization rules: discussion and batch approval do not authorize implementation. For investigation-only requests, deliver findings without automatically proposing a backlog or creating tickets.
+
+When asked for a plan another agent can execute, a prompt to resume elsewhere, or missing context for an implementer, use [implementation handoffs](references/handoffs.md). For a handoff alone, use the decisions already made and deliver it in the requested form. Skip new planning rounds and ticket creation unless requested.
 
 ## Understand the Goal
 

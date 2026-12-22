@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steam sales study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:3rem auto;padding:0 4%;max-width:76rem;background:#faf9f4;color:#132d35;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(1.8rem,4vw,3.5rem);line-height:1.1;margin:.5em 0}
+p{max-width:75ch} a{color:#006b61}
+small,th{font-weight:700;letter-spacing:.04em;color:#4c5d61}
+header{display:flex;gap:.8rem;flex-wrap:wrap}label,select{display:block}
+select{font:inherit;max-width:100%;background:white;border:1px solid #819b9a;border-radius:.4rem;padding:.4rem}
+#summary{font-weight:600;background:#124844;color:white;padding:1rem;max-width:none}
+#timeline{display:flex;gap:.5rem;margin-top:1rem}
+button{font:inherit;padding:.5rem;text-align:left;border:0;cursor:pointer;background:#efece5;color:inherit}
+button[aria-current]{background:#c7e8dd}
+progress{display:block;width:8rem;height:.5rem;margin:.35rem 0;accent-color:#006b61}
+div{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border-bottom:1px solid #c4ceca;padding:.65rem;text-align:left;vertical-align:top}
+td:first-child,td:nth-child(2){white-space:nowrap}
+td:last-child{min-width:14rem;overflow-wrap:anywhere}
+</style>
+<small id="range"></small>
+<h1></h1>
+<p id="criteria"></p>
+<p>Launch bands reflect the first two weeks of revenue. Weekly ranks include spending on DLC and in-game purchases. A week belongs to its Tuesday start month. New means the first known Steam month. Early Access and 1.0 can both chart. Ranks do not reveal units or revenue amounts.</p>
+<header>
+<label>Month<select id="month"></select></label>
+<label>Chart<select id="chart"><option>Launch</option><option>Weekly</option></select></label>
+<label>Screen<select id="scope"><option value="core">Core</option><option value="broad">Core + adjacent</option><option>exclude</option><option>unreviewed</option><option value="all">All entries</option></select></label>
+<label>First Steam release<select id="age"><option>All</option><option>New</option><option>Catalogue</option><option>Check date</option></select></label>
+</header>
+<div id="timeline"></div>
+<p id="summary"></p>
+<p id="coverage"></p>
+<div>
+<table>
+<thead><tr><th>Date</th><th>Global rank</th><th>Game</th><th>First Steam</th><th>Screen</th><th>Decision</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p>Rank links open Valve sources. A second link marks the preceding cutoff when a band uses two queries. Empty selections indicate no observed matches under these filters. Unreviewed entries may conceal further matches.</p>
+<script>
+const study = /*STUDY*/;
+const select = id => document.querySelector(id);
+const months = [...new Set(study.entries.map(e => e.month))].sort();
+select('#range').textContent = 'STEAM GLOBAL  /  ' + months[0] + ' – ' + months.at(-1) + '  /  collected ' + study.collected.slice(0,10);
+document.title = select('h1').textContent = study.title;
+select('#criteria').textContent = study.criteria;
+for (const month of months) select('#month').add(new Option(month));
+if (study.entries.every(e => e.scope === 'unreviewed')) select('#scope').value = 'all';
+const link = function (cell, url, label) {
+	const a = document.createElement('a');
+	a.href = url;
+	a.textContent = label;
+	cell.append(a);
+};
+const update = function () {
+	const [month, chart, scope, age] = [...document.querySelectorAll('select')].map(s => s.value);
+	const entries = study.entries.filter(e => e.chart === chart);
+	const matches = e => (age === 'All' || age === e.age)
+		&& (scope === 'all' || e.scope === scope || (scope === 'broad' && ['core','adjacent'].includes(e.scope)));
+	select('#timeline').replaceChildren(...months.map(period => {
+		const sample = entries.filter(e => e.month === period);
+		const button = document.createElement('button');
+		button.textContent = period;
+		if (period === month) button.setAttribute('aria-current','true');
+		const bar = document.createElement('progress');
+		bar.max = sample.length;
+		bar.value = sample.filter(matches).length;
+		button.append(bar, bar.value + ' of ' + bar.max);
+		button.onclick = function () { select('#month').value = period; update(); };
+		return button;
+	}));
+	const all = entries.filter(e => e.month === month);
+	const visible = all.filter(matches);
+	const titles = new Set(visible.map(e => e.appid)).size;
+	const weeks = chart === 'Weekly' ? ' across ' + new Set(all.map(e => e.date)).size + ' weeks' : '';
+	select('#summary').textContent = titles + (titles === 1 ? ' distinct title' : ' distinct titles') + ' · ' + visible.length + ' of ' + all.length + ' chart entries' + weeks;
+	select('#coverage').textContent = 'Before filtering · ' + ['core','adjacent','exclude','unreviewed']
+		.map(s => all.filter(e => e.scope === s).length + ' ' + s).join(' · ') + ' · ' + all.filter(e => e.age === 'Check date').length + ' dates to check';
+	const body = select('tbody');
+	body.replaceChildren();
+	for (const e of visible) {
+		const row = body.insertRow();
+		row.insertCell().textContent = e.date;
+		const rank = row.insertCell();
+		link(rank, e.source, e.low === e.high ? e.low : e.low + '–' + e.high);
+		if (e.lowerSource) link(rank, e.lowerSource, ' ↤');
+		link(row.insertCell(), e.store, e.name);
+		row.insertCell().textContent = e.firstSteam || 'Unknown';
+		row.insertCell().textContent = e.scope;
+		row.insertCell().textContent = e.note;
+	}
+};
+document.addEventListener('change', update);
+update();
+</script>
+</html>

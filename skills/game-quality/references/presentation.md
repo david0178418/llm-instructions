@@ -21,6 +21,8 @@ Give the score a recognizable theme with development across menus, play, escalat
 
 Replay the same inputs with matching camera, seed, timing and viewport before and after repairs. Review a clip in real time with sound and in slow motion. Check frame pacing on the live build separately from any fixed-step capture. A smooth simulation can still show two alternating poses.
 
+For paired replays, the [comparison helpers](comparison.md) capture numbered PNGs, show synchronized playback, and check a preserved region for pixel changes.
+
 For a suspicious transition in a local recording, run [motion-sheet.sh](../scripts/motion-sheet.sh) with Bash and FFmpeg from the skill directory. The optional crop uses source pixels. Choose a fresh output path outside the repository.
 
 ```bash

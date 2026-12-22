@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gameplay comparison</title>
+<style>
+	:root { color-scheme: dark; background: #101217; color: #e9eef6; font: 16px system-ui; }
+	body { max-width: 1800px; margin: auto; padding: 2vw; }
+	header, footer, section { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
+	header { justify-content: space-between; }
+	h1 { font-size: 1.2rem; margin: 0; }
+	figure { flex: 1 1 min(24rem, 100%); margin: 1rem 0; }
+	figcaption, output { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+	strong, output { color: #8ee6cb; }
+	strong { margin-right: .6rem; }
+	img { display: block; width: 100%; margin-top: .6rem; }
+	input { flex: 1; accent-color: #8ee6cb; min-width: 10rem; }
+	button, select { background: #262e40; color: inherit; border: 1px solid #515970; border-radius: .4rem; padding: .5rem .8rem; font: inherit; cursor: pointer; }
+	button:hover { background: #354260; }
+</style>
+<header><h1></h1><output></output></header>
+<section>
+	<figure><figcaption><strong>Before</strong><span></span></figcaption><img></figure>
+	<figure><figcaption><strong>After</strong><span></span></figcaption><img></figure>
+</section>
+<footer>
+	<button id="prev">←</button><button id="play">Play</button><button id="next">→</button>
+	<select><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+	<input type="range" min="0" value="0">
+</footer>
+<script>
+	const clip = /*CAPTURE_DATA*/;
+	document.querySelector('h1').textContent = clip.scene;
+	const slider = document.querySelector('input');
+	const play = document.querySelector('#play');
+	const statusLine = document.querySelector('output');
+	const figures = document.querySelectorAll('figure');
+	const speed = document.querySelector('select');
+	slider.max = clip.count - 1;
+	let current = 0, playing = false, generation = 0, timer;
+
+	const show = async function (index, run = false) {
+		clearTimeout(timer);
+		const request = ++generation;
+		const start = performance.now();
+		current = (index + clip.count) % clip.count;
+		playing = run;
+		play.textContent = run ? 'Pause' : 'Play';
+		try {
+			const pair = await Promise.all(['before', 'after'].map(async function (side) {
+				const image = new Image();
+				image.src = side + '/' + String(current).padStart(6, '0') + '.png';
+				await image.decode();
+				if (image.naturalWidth !== clip.width || image.naturalHeight !== clip.height) throw new Error();
+				return image;
+			}));
+			if (request !== generation) return;
+			figures.forEach(function (figure, i) {
+				figure.querySelector('img').replaceWith(pair[i]);
+				figure.querySelector('span').textContent = clip[i ? 'after' : 'before'][current];
+			});
+			slider.value = current;
+			statusLine.textContent = 'Capture ' + current + ' (0–' + slider.max + ') · +' + (current / clip.fps).toFixed(3) + ' s';
+			const delay = 1000 / (clip.fps * Number(speed.value)) - (performance.now() - start);
+			if (run) timer = setTimeout(() => show(current + 1, true), Math.max(0, delay));
+		} catch {
+			if (request !== generation) return;
+			playing = false;
+			play.textContent = 'Play';
+			statusLine.textContent = 'Cannot load matching frames at capture ' + current;
+		}
+	};
+	slider.oninput = () => show(Number(slider.value));
+	play.onclick = () => show(current, !playing);
+	document.querySelector('#prev').onclick = () => show(current - 1);
+	document.querySelector('#next').onclick = () => show(current + 1);
+	document.onkeydown = function (event) {
+		if (event.target === speed || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+		event.preventDefault();
+		show(current + (event.key === 'ArrowRight' ? 1 : -1));
+	};
+	show(0);
+</script>

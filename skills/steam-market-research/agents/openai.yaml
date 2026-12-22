@@ -1,0 +1,4 @@
+interface:
+  display_name: "Steam Market Research"
+  short_description: "Compare Steam launches, long-term sellers and niches"
+  default_prompt: "Use $steam-market-research to compare indie launches and established sellers on Steam over the last twelve published months."

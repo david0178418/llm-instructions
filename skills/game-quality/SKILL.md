@@ -14,6 +14,12 @@ Aim for a game someone could reasonably pay for and want to play again. Carry th
 - For a [before/after preview](references/comparison.md), capture the baseline before editing. Keep a preview-only request focused on the selected scene. Honor a requested approval before commit and preserve any parts the owner wants to keep.
 - In Games Playground, check the current catalog and game entry. Locate the actual source behind any redirect and verify the intended repository before editing. Respect the browser build, game-local assets and saves, launcher conventions and production preview. Check what the launcher promises against what ships.
 
+## Define a complete game
+
+For complete games, design a title screen and wait for a deliberate Start or Continue before live play. A launcher tile alone does not satisfy this. Treat direct entry as a finding unless the brief or a deliberate, justified design calls for it.
+
+Use the [completeness audit](references/completeness.md) when planning a full game and again before reviewing the build. Check for missing capabilities across two sessions, game feel, depth, pacing and technical finish. Apply only relevant checks to focused work. Summarize material omissions, exceptions and unverified claims alongside the verdict.
+
 ## Interpret platform shorthand
 
 “Controller first, desktop second, touch if it fits” is a sufficient platform brief. A **primary** target drives layout, camera, pacing and bindings. Co-primary targets each get a first-class design. A **secondary** target needs the full journey using its own controls. A **fallback** can simplify the interface while keeping play viable. “If it fits” makes it optional. Resolve tradeoffs in favor of the higher priority. Preserve required project support and surface a genuine conflict. Without an explicit ranking, follow the game's established priorities and keep all required targets playable.

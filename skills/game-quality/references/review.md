@@ -10,7 +10,9 @@
 
 ## Convene three independent reviewers
 
-The lead convenes three independent reviewer subagents for a commercial pass when allowed and available. Assigned reviewers return findings directly to the lead. Share the exact build, brief, platform order and a reproducible route. Reuse captures and save fixtures across reviewers, labeled with the build, seed and input. Give each reviewer a distinct assignment and space to try a route outside the author's demonstration. Collect independent verdicts before sharing prior conclusions.
+The lead convenes three independent reviewer subagents for a commercial pass when allowed and available. Assigned reviewers return findings directly to the lead. Give the controls and complete journey reviewer a blind first pass for a full game. Supply only the build, public player-facing information, target setup and launch instructions. Ask them to record the first minute, what they expected to find, and what would make them suspect an unfinished purchase. Withhold the internal brief, walkthrough, saves and author findings until they return those observations. If prior context prevents a blind pass, disclose that limit.
+
+Then share the exact build, brief, platform order and a reproducible route with all reviewers. Have each independently identify missing capabilities in their area before comparing with the lead’s [completeness audit](completeness.md). Reuse captures and save fixtures across reviewers, labeled with the build, seed and input. Give each reviewer a distinct assignment and space to try a route outside the author's demonstration. Collect independent verdicts before sharing prior conclusions.
 
 | Assignment | Challenge |
 | --- | --- |
@@ -28,7 +30,7 @@ Use this short brief for each reviewer, filling in the assignment and evidence.
 
 For an evaluation alone, report the findings and evidence gaps and stop. For authorized implementation, the lead runs this loop.
 
-1. Combine duplicates, reproduce findings and prioritize by player impact. Resolve disagreements with a replay or a controlled comparison. Apply sound feedback, including small finishing details. Document evidence for declining a suggestion. Reserve material product and creative decisions and acceptance of feel for the owner.
+1. Reconcile the audit with independent findings. Treat missing expected capabilities as findings even when every existing control works. Keep unverified requirements open as evidence gaps. Recheck affected entries on the final build. Combine duplicates, reproduce findings and prioritize by player impact. Resolve disagreements with a replay or a controlled comparison. Apply sound feedback, including small finishing details. Document evidence for declining a suggestion. Reserve material product and creative decisions and acceptance of feel for the owner.
 2. Rebuild, replay each failure and check adjacent states. Give all three reviewers the revised candidate, what changed, and fresh evidence. Have them verify repairs and look again for missed issues. Include a final unscripted pass by the lead. If that pass prompts changes, recheck the changed build.
 3. Continue while concrete improvements remain. Finish when the lead and all three reviewers agree on the **same current build** with no remaining actionable in-scope findings. Avoid a fixed round count, expanding the brief to chase novelty, or counting silence as approval.
 

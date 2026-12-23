@@ -1,6 +1,6 @@
 # Platform checks
 
-Exercise the primary input on a fresh profile first. Include title, settings, setup, naming, tutorial, play, pause, upgrades, results, retry, save and return wherever present. Look for the first point that forces another device. Repeat the journey on each required input. Share game rules while adapting the interaction. For example, a map can snap between locations on a pad, respond to direct clicks on desktop and pan under a finger on mobile.
+Exercise the primary input on a fresh profile first. Include title, settings, setup, naming, tutorial, play, pause, upgrades, results, retry, save and return as required by the [completeness audit](completeness.md) and the brief. Flag missing steps even if the remaining route works. Look for the first point that forces another device. Repeat the journey within the requested scope on each required input. Share game rules while adapting the interaction. For example, a map can snap between locations on a pad, respond to direct clicks on desktop and pan under a finger on mobile.
 
 ## Couch and controller
 

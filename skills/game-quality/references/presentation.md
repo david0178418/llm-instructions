@@ -8,6 +8,12 @@ For **high-pigment color**, use confident, rich local colors, colored shadows an
 
 When producing related assets, reuse one short brief. Specify what stays fixed (reference, proportions, costume, palette, view, lighting, intended size), what changes (action and beat), and what the renderer supplies (shadows, particles, text). Check a sample in the game before commissioning variants. For sprite sheets, specify cell order, facing, clear gutters and complete silhouettes. Inspect actual crops, transparency, pivots, style drift, stray pixels and edge bleed against light and dark scenes.
 
+## Direct the interface, environment and camera
+
+- Compare the title, pause, settings and results beside gameplay. Carry distinctive type, lettering, materials, icons and panel shapes through them. Replace generic dashboard styling where it breaks the fiction. Show selection, confirmation, denial and cancellation clearly. Watch menu animation and screen transitions for lost focus, delayed input or an obscured result.
+- Stand still, then move through the same space. Use ambient movement such as weather, distant traffic, machinery or changing light to suggest life beyond the player. Let surfaces and nearby objects react to play. Keep incidental motion subordinate to actionable cues and preserve intentional stillness.
+- Follow a fast reversal, an approach to a boundary and an important reveal. Tune tracking, damping, look-ahead and framing so players can anticipate danger and judge speed and scale. Check impact, camera shake, cuts and the handoff back to control for lost targets or disorientation. For fixed views, check sightlines and framing at the edges.
+
 ## Inspect transitions, including the ones nobody scripted
 
 - Read the action at normal speed first. Follow anticipation, contact, follow-through, recovery and interruption. Add distinct in-betweens and secondary motion where the body pops between stills. For a heavy machine, show drive, torso and weapon inertia separately. For a flyer, show banking, climbing, braking and reversing. Match responsiveness to the fantasy.
@@ -16,6 +22,8 @@ When producing related assets, reuse one short brief. Specify what stays fixed (
 - Make force and cost legible. Compare the same move normally and overcharged. Use a clear windup, a brief hit stop or recoil where appropriate, then release. Vary edge softness, transparency, texture, speed and decay so energy reads differently from solid matter. Keep the danger area and the next actionable cue visible through overlapping effects.
 
 ## Watch and listen to the integrated build
+
+Listen while idle, exploring and interacting outside combat. Give locations a distinct ambient soundscape. Match contact sounds to material and weight, vary frequent repetitions and confirm consequential actions such as purchases or puzzle changes by ear.
 
 Give the score a recognizable theme with development across menus, play, escalation, resolution and return. Use related but distinguishable cues for navigation, denial, warnings, impacts, damage, power changes and rewards. Listen through a loop boundary, transition, pause, loss, retry and a dense sequence of simultaneous attacks. Check repetition, abrupt cuts, clipping, buried cues, first-gesture audio unlock and saved volume settings. A silent capture leaves the mix unverified.
 

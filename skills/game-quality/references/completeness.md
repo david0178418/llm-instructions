@@ -1,0 +1,27 @@
+# Would a paying player think this game was finished?
+
+Before building, derive expectations from the brief, genre, platform, launcher promises and comparable player experiences. On an existing game, look for missing steps even when the current route works. Use the checks below to plan the journey and audit the playable build before panel review.
+
+For each expected capability, record **verified** with the route and result, **missing or incomplete** with player impact, **intentionally omitted** with the design reason, or **inapplicable** with the reason. Mark untested claims **unverified** until exercised. Keep this working assessment in the review context. A missing implementation alone never justifies an exception. Combine screens when that serves the game. Respect explicit product decisions and escalate material changes outside the brief.
+
+## Walk through two sessions
+
+- **Cold launch.** Time the wait to first visible response and first usable input on a fresh load. Show progress or activity during a noticeable wait. Try a failed critical asset and an unavailable optional one. Give the player a way to recover from a blocked launch and let play continue where safe.
+- **Title and main menu.** Establish identity and atmosphere before play. Offer an obvious Start or New Game, Continue when progress exists, settings and reachable credits with relevant attributions. A single title scene can host these choices. Leave the screen idle, then confirm once. No lost turns, incoming damage or accidental first action should result.
+- **Settings.** Let players adjust music and effects independently where both exist, inspect controls and change relevant display and input options. Try a change before and during play, cancel where offered, then relaunch to verify saved preferences.
+- **First minute.** Observe what attracts attention, what the player tries without coaching and what makes them want another turn. Teach the core action in a safe situation, show its consequence, then require the player to recognize when to use it independently. Introduce later mechanics when needed. Make guidance easy to revisit and repeated instruction easy to skip.
+- **Pause and exit.** Suspend solo action and timers where appropriate. Offer resume, controls, settings, relevant restart choices and a clear route back to the title. Explain ongoing play in modes that cannot pause. Protect unsaved progress and support leaving for the launcher or desktop as the host permits.
+- **Save and return.** Make it clear when progress is safe, what Continue restores and what a restart or new game replaces. Verify canceling a destructive choice preserves progress. Quit, relaunch and resume at a meaningful point. Try a disposable save from a prior supported version. Preserve recoverable data when a load fails and surface failed writes.
+- **Defeat and victory.** Let the decisive moment land. Show why the result happened, what was gained or lost and what comes next. Try retry, advancement, replay and return to title as applicable. Check the final payoff, credits, completed save and next launch. An endless game can deliver closure through a run summary and a compelling next attempt.
+
+## Judge the full arc
+
+- **Feel.** Try taps, holds, abrupt reversals, precise stops and actions just before and after landing or recovery. Judge response delay, acceleration, turning, input buffering and forgiveness against the intended weight and skill. Check whether a near miss feels explainable and a queued action still makes sense when it fires.
+- **Depth and discovery.** Trace an immediate goal through the next milestone to the long-term payoff. Identify something the player can discover through experimentation or exploration. Compare early, middle and late encounters. Estimate how much distinct play the promised experience delivers before repetition sets in. Flag padding and mechanics that run out of uses before the ending.
+- **Pacing and return.** Track where a skill is taught, practiced, combined and tested. Look for sudden demands, long plateaus and stretches without relief. Identify anticipation, surprise, tension and payoff in actual play. Start again and demonstrate what changes through mastery, alternative decisions or new discoveries. Respect a deliberately finite story.
+
+## Check the production build over time
+
+Compare a representative action, timer and outcome at different supported refresh rates. Measure frame pacing and input response early and late in a sustained session. Repeat restart and return cycles. Check for growing memory use after settling, duplicate sounds or handlers, lingering simulation and unreleased rendering resources. Report duration, cycles, conditions and any limits on measurement.
+
+Inspect secondary screens, rare outcomes and failed loads for placeholder art or copy, debug controls, dead buttons, unfinished interactions and missing assets. Carry findings into review with their routes and player impact.

@@ -1,0 +1,17 @@
+name: Check macOS
+on:
+  push:
+    # Tag pushes skip GitHub's path filters.
+    branches: ['**']
+    paths: &deployment-scripts
+      - apply.sh
+      - scripts/apply.ts
+  pull_request:
+    paths: *deployment-scripts
+permissions:
+  contents: read
+jobs:
+  macos:
+    uses: ./.github/workflows/check.yml
+    with:
+      os: macos-latest

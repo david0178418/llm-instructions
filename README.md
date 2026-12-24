@@ -166,4 +166,6 @@ bun run check
 
 `bun run check` runs the strict TypeScript typecheck and Bun's integration tests. Only development checks require the packages in `devDependencies`; deployment works without `node_modules`.
 
-The tests use temporary repositories and home directories, including coverage for version-1 deployment-state compatibility and execution without Python or installed packages. CI runs typechecking and the deployment suite on Linux and macOS with Bun 1.3.14 and the latest stable Bun. Tests validate filesystem behavior; application-specific discovery of instructions and skills should also be checked in a fresh session on each environment.
+CI runs typechecking and the deployment suite on Ubuntu for every push and pull request. Branch pushes and pull requests that change `apply.sh` or `scripts/apply.ts` also run the same checks on macOS. Both platforms use Bun 1.3.14 and the latest stable Bun.
+
+The tests use temporary repositories and home directories to check filesystem behavior, version-1 deployment-state compatibility and execution without Python or installed packages. Verify that each application discovers its instructions and skills in a fresh session on each environment.

@@ -2,7 +2,7 @@
 
 ## Direct the art before producing the batch
 
-Choose a representative moment that sells the fantasy. Establish its silhouette, palette, materials, lighting, perspective, line or brush treatment and scale. Use that moment as the reference for the cast, settings, title, menus, HUD, rewards, ending and launcher art. Carry a motif through the experience. A story about restoring a forest's voices could add a new instrument and a newly animated animal to the title scene after each rescue.
+Use the [defining playable sequence](player-fantasy.md) as the reference for the cast, settings, title, menus, HUD, rewards, ending and launcher art. Establish silhouette, palette, materials, lighting, perspective, line or brush treatment and scale. Carry a motif through the experience. A story about restoring a forest's voices could add a new instrument and a newly animated animal to the title scene after each rescue.
 
 For **high-pigment color**, use confident, rich local colors, colored shadows and distinct light and dark shapes. Give the player, danger, rewards and scenery separate color roles. Reserve the brightest accents for what matters now. Let the background recede by controlling contrast, detail and saturation. A moonlit forest can have deep ultramarine shadows and a warm pink hero without every leaf glowing. Check a quiet scene and the busiest encounter at play size. Preserve deliberate muted or painterly direction.
 
@@ -10,6 +10,7 @@ When producing related assets, reuse one short brief. Specify what stays fixed (
 
 ## Direct the interface, environment and camera
 
+- Frame what the player is responsible for. An admiral needs to see distant formations react to orders. A captain needs to read a turn developing, a shield taking fire and the guns coming to bear. Check the sequence from issuing an order through seeing and hearing its effect, including what the player must decide next.
 - Compare the title, pause, settings and results beside gameplay. Carry distinctive type, lettering, materials, icons and panel shapes through them. Replace generic dashboard styling where it breaks the fiction. Show selection, confirmation, denial and cancellation clearly. Watch menu animation and screen transitions for lost focus, delayed input or an obscured result.
 - Stand still, then move through the same space. Use ambient movement such as weather, distant traffic, machinery or changing light to suggest life beyond the player. Let surfaces and nearby objects react to play. Keep incidental motion subordinate to actionable cues and preserve intentional stillness.
 - Follow a fast reversal, an approach to a boundary and an important reveal. Tune tracking, damping, look-ahead and framing so players can anticipate danger and judge speed and scale. Check impact, camera shake, cuts and the handoff back to control for lost targets or disorientation. For fixed views, check sightlines and framing at the edges.

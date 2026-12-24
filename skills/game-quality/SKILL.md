@@ -1,26 +1,60 @@
 ---
 name: game-quality
-description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
+description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, playtesting the player fantasy and mastery, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
 ---
 
 # Game quality
 
+**Does playing the game feel like the experience the player came for? Does becoming better at it make that experience more satisfying?** Use both questions to guide design and review. A contradiction is unfinished design work even in a polished, technically sound build.
+
 Aim for a game someone could reasonably pay for and want to play again. Carry the work as far as you can judge and demonstrate. Steam and Xbox Marketplace describe the finish expected. Packaging, certification, publishing and sales predictions are separate matters.
 
-## Set the scope
+## Establish scope and clarify the pillars before proceeding
 
-- Read the brief, project instructions and existing game first. Identify the player fantasy, the decision that makes it playable, what success costs and how the player will see, hear and feel the consequence. Preserve specific requests, art direction and existing saves.
+Read the request, owner decisions, project instructions and existing game first. For a full game, check all pillars. For focused work, check every pillar involved in the requested change and its interactions. Include any pillars named by the owner, the intended audience and player fantasy, defining actions and decisions, what should feel effortless, challenge and mastery, progression and payoff, art and sound direction, and platform and control priorities.
+
+Use settled answers without asking again. Honor explicit delegation within its bounds and state the choices made. Resolve routine implementation details consistently with the pillars.
+
+**If any pillar is ambiguous, ask the owner one focused question and wait for the answer before proceeding.** This includes missing direction, conflicting requirements and multiple plausible interpretations. Explain what the choice changes. Resolve remaining ambiguities one at a time before designing, building or judging the game. Never treat silence, a genre convention or a recommendation as a decision.
+
+Apply the same rule to ambiguity discovered later, including in review. Pause affected work and continue only independent authorized work. When the intent is clear, a mismatch in the build is a finding and a missing observation is an evidence gap.
+
+## Respect the request
+
+- Preserve specific requests, art direction and existing saves. Apply the priorities below within the requested scope.
 - For a complete game, own the journey from cold launch through learning, mastery, failure, recovery, payoff and a reason to return. For “same quality pass on these changes,” apply the whole review cycle to the named work and its interactions. For an evaluation, return evidence and findings only. Keep a request to try a rough idea small.
 - For a [before/after preview](references/comparison.md), capture the baseline before editing. Keep a preview-only request focused on the selected scene. Honor a requested approval before commit and preserve any parts the owner wants to keep.
 - In Games Playground, check the current catalog and game entry. Locate the actual source behind any redirect and verify the intended repository before editing. Respect the browser build, game-local assets and saves, launcher conventions and production preview. Check what the launcher promises against what ships.
 
-## Define a complete game
+## Design priorities
+
+### 1. Deliver the player fantasy
+
+Use [player fantasy](references/player-fantasy.md) to describe the defining experience in the first person, from individual actions to the larger journey where relevant. Identify what the player controls, what resists them and how the world responds. Let this guide mechanics, physics, controls, camera, animation, interface, audio, pacing and progression.
+
+### 2. Prove the appeal before expanding
+
+Make a representative sequence playable early through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
+
+### 3. Reward understanding and mastery
+
+Use [mastery](references/mastery.md) to decide what should come naturally and what rewards practice. Show what the player can perceive, do in time and earn through better play. Check whether the most effective play still delivers the fantasy. Build variety around new decisions and give the journey a satisfying conclusion.
+
+### 4. Balance power, challenge and choice
+
+For complete games that depend on skill, strategy, resource tradeoffs or progression, run the [mastery comparisons](references/mastery.md#make-controlled-comparisons) during development and again on the final candidate, even if nothing appears broken. For focused work, investigate affected difficulty spikes, dominant strategies, progression traps or disputed tuning within scope. Use `game-balance` for experiment design and sampling when available. Carry the results into review.
+
+### 5. Make presentation and interaction coherent
+
+Carry a single identity through menus, world, characters, animation, HUD, music and sound. Favor rich, high-pigment color with a clear visual hierarchy where the art direction allows. Use [presentation](references/presentation.md) for art and audio briefs, animation checks and the motion sheet helper.
+
+### 6. Deliver a complete, dependable game
 
 For complete games, design a title screen and wait for a deliberate Start or Continue before live play. A launcher tile alone does not satisfy this. Treat direct entry as a finding unless the brief or a deliberate, justified design calls for it.
 
 Use the [completeness audit](references/completeness.md) when planning a full game and again before reviewing the build. Check for missing capabilities across two sessions, game feel, depth, pacing and technical finish. Apply only relevant checks to focused work. Summarize material omissions, exceptions and unverified claims alongside the verdict.
 
-## Interpret platform shorthand
+#### Interpret platform shorthand
 
 “Controller first, desktop second, touch if it fits” is a sufficient platform brief. A **primary** target drives layout, camera, pacing and bindings. Co-primary targets each get a first-class design. A **secondary** target needs the full journey using its own controls. A **fallback** can simplify the interface while keeping play viable. “If it fits” makes it optional. Resolve tradeoffs in favor of the higher priority. Preserve required project support and surface a genuine conflict. Without an explicit ranking, follow the game's established priorities and keep all required targets playable.
 
@@ -32,11 +66,8 @@ Use the [completeness audit](references/completeness.md) when planning a full ga
 
 For input, layout and platform verification, use the applicable sections of [platforms](references/platforms.md), including the optional browser gamepad helper.
 
-## Build and challenge the experience
+### 7. Challenge the experience through play and independent review
 
-1. Make the defining decision playable early. Compare two choices from the same situation. Tune until the intended skill matters and the player can tell why. Build variation around new decisions, consequences and mastery. Give the story or arcade run a satisfying conclusion.
-2. Carry a single identity through menus, world, characters, animation, HUD, music and sound. Favor rich, high-pigment color with a clear visual hierarchy where the art direction allows. Use [presentation](references/presentation.md) for art and audio briefs, animation checks and the motion sheet helper.
-3. Play the integrated build. Try to break the design with a cheap tactic, a missed cue, a device switch or an interrupted reward. If a significant difficulty spike, dominant strategy, progression trap or disputed tuning choice needs controlled experiments, use `game-balance` when available. Bring the results back to this review. Keep routine comparisons here.
-4. Run the [three-reviewer cycle](references/review.md) for commercial-quality work and requested repeat passes. When implementing, repair, replay and repeat until the reviewers agree on the current build and you can identify no further worthwhile in-scope improvement. A green build or an earlier unanimous review is insufficient.
+Use [playtesting](references/playtesting.md) to observe the first attempt, learning and return. Play the integrated build. Try to break the design with a cheap tactic, a missed cue, a device switch or an interrupted reward. Run the [three-reviewer cycle](references/review.md) for commercial-quality work and requested repeat passes. When implementing, repair, replay and repeat until the reviewers agree on the current build and you can identify no further worthwhile in-scope improvement.
 
-Report what changed, the route and input actually exercised, the panel's verdict and any limits. Provide representative gameplay evidence, including motion when relevant. Distinguish simulation, hardware checks and the owner's judgment of feel.
+Report the [separate verdicts](references/review.md#report-the-verdict), what changed, routes and inputs exercised, panel findings and limits. Provide representative gameplay evidence, including motion when relevant. Distinguish simulation, agent observation, human playtesting, hardware checks and the owner's judgment of feel.

@@ -13,7 +13,7 @@
 
 The lead convenes three independent reviewer subagents for a commercial pass when allowed and available. Assigned reviewers return findings and unresolved design questions directly to the lead. The lead [clarifies ambiguous pillars with the owner](../SKILL.md) before proceeding.
 
-For a full game, give the controls and complete journey reviewer a [blind first pass](playtesting.md) in a fresh context where possible. Supply only the build, public player-facing information, target setup, launch instructions and neutral observation prompts. Collect their description of the experience, first minute and suspected omissions before revealing the intended fantasy or the review brief below. Disclose prior knowledge.
+For a full game, give the controls and complete journey reviewer a [blind first pass](playtesting.md) in a fresh context where possible. Supply only the build, public player-facing information, target setup, launch instructions and neutral observation prompts. Before revealing the intended fantasy or the review brief below, collect their description of the experience and suspected omissions. Ask what they understood from the opening, what they chose to do and why. Disclose prior knowledge.
 
 Then share the exact build, brief, intended fantasy, platform order and a reproducible route with all reviewers. Have each independently identify missing capabilities in their area before comparing with the lead’s [completeness audit](completeness.md). Reuse captures and save fixtures across reviewers, labeled with the build, seed and input. Give each reviewer a distinct assignment and space to try a route outside the author's demonstration. Collect independent verdicts before sharing prior conclusions.
 
@@ -21,7 +21,7 @@ Then share the exact build, brief, intended fantasy, platform order and a reprod
 | --- | --- |
 | Play and progression | Does mastery deepen the fantasy? Can the player learn, master or bypass the core mechanic? Check consequences, difficulty, exploits, variety, pacing, persistence and payoff. |
 | Art, motion and sound | Can players perceive the promised scale, force or precision as they act? Inspect the cast in motion, camera, transitions, effects, HUD, narrative continuity, score and mix. Demand footage and audio for claims about timing and sound. |
-| Controls and complete journey | Compare the initial impression with the intended role. Does control support it on each promised setup from launch through recovery and replay? Check layout, focus, input conflicts, interruption, performance and broken paths. |
+| Controls and complete journey | Compare the initial impression with the intended role. How does the opening prepare a newcomer to act independently? Does control support the role on each promised setup from launch through recovery and replay? Check layout, focus, input conflicts, interruption, performance and broken paths. |
 
 For a narrow repeat pass, split by relevant risks. An aiming repair might use pose continuity, targeting and hit timing, and effects readability. Include the original failure, neighboring states and regressions. Keep the same standard inside that scope.
 
@@ -41,6 +41,8 @@ If delegation is unavailable or disallowed, perform the three passes separately 
 
 ## Report the verdict
 
-Answer both guiding questions about the player fantasy and the satisfaction of improving. Give separate judgments for **player fantasy and sustained appeal**, **gameplay depth and mastery**, **balance and progression**, **presentation and feel**, **product completeness**, **technical reliability** and **human playtesting evidence**. For focused work cover only affected areas.
+Answer both guiding questions about the player fantasy and the satisfaction of improving. Give separate judgments for **player fantasy and sustained appeal**, **opening experience and onboarding**, **gameplay depth and mastery**, **balance and progression**, **presentation and feel**, **product completeness**, **technical reliability** and **human playtesting evidence**. For focused work cover only affected areas.
+
+For the opening, cite what helped a newcomer understand their situation and make a choice, or where the game assumed knowledge they lacked. A missing introduction **needs work**. Judge an introduction built into play by the same standard as a dedicated sequence.
 
 For each, say **meets the bar**, **needs work** or **lacks evidence** with a concrete observation and any limits. Explain a genuinely inapplicable area. Keep visible contradictions open even if all reviewers approve. If human playtesting is unavailable, mark player response unverified and give the next useful observation to seek. Distinguish the panel's assessment of the build from what players actually reported and what the owner accepted.

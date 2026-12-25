@@ -1,6 +1,6 @@
 ---
 name: game-quality
-description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, playtesting the player fantasy and mastery, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
+description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, playtesting the opening, player fantasy and mastery, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
 ---
 
 # Game quality
@@ -34,23 +34,29 @@ Use [player fantasy](references/player-fantasy.md) to describe the defining expe
 
 ### 2. Prove the appeal before expanding
 
-Make a representative sequence playable early through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
+Early in development, make a representative sequence playable through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
 
-### 3. Reward understanding and mastery
+### 3. Ease new players into the game
+
+**Every complete game needs a deliberate introduction.** Choose its form and pace to suit the genre, audience and player fantasy. Help players find their bearings, see a reason to act and learn enough to make a meaningful choice on their own. Story, guided practice and discovery through play can serve that purpose in any combination.
+
+The first moments of play can be the entire introduction, even when the action starts immediately. A wordless puzzle might invite a move that reveals a rule. A distress call might give a new commander one ship to protect while they learn to issue orders. Treat a jump into the full demands of play without preparation as a finding, even if the game has a title screen and a controls list.
+
+### 4. Reward understanding and mastery
 
 Use [mastery](references/mastery.md) to decide what should come naturally and what rewards practice. Show what the player can perceive, do in time and earn through better play. Check whether the most effective play still delivers the fantasy. Build variety around new decisions and give the journey a satisfying conclusion.
 
-### 4. Balance power, challenge and choice
+### 5. Balance power, challenge and choice
 
 For complete games that depend on skill, strategy, resource tradeoffs or progression, run the [mastery comparisons](references/mastery.md#make-controlled-comparisons) during development and again on the final candidate, even if nothing appears broken. For focused work, investigate affected difficulty spikes, dominant strategies, progression traps or disputed tuning within scope. Use `game-balance` for experiment design and sampling when available. Carry the results into review.
 
-### 5. Make presentation and interaction coherent
+### 6. Make presentation and interaction coherent
 
 Carry a single identity through menus, world, characters, animation, HUD, music and sound. Favor rich, high-pigment color with a clear visual hierarchy where the art direction allows. Use [presentation](references/presentation.md) for art and audio briefs, animation checks and the motion sheet helper.
 
-### 6. Deliver a complete, dependable game
+### 7. Deliver a complete, dependable game
 
-For complete games, design a title screen and wait for a deliberate Start or Continue before live play. A launcher tile alone does not satisfy this. Treat direct entry as a finding unless the brief or a deliberate, justified design calls for it.
+For complete games, design a title screen and wait for a deliberate Start or Continue before live play. A launcher tile alone does not satisfy this. Treat bypassing the title screen as a finding unless the brief or a deliberate, justified design calls for it. The opening still needs to ease new players in.
 
 Use the [completeness audit](references/completeness.md) when planning a full game and again before reviewing the build. Check for missing capabilities across two sessions, game feel, depth, pacing and technical finish. Apply only relevant checks to focused work. Summarize material omissions, exceptions and unverified claims alongside the verdict.
 
@@ -66,7 +72,7 @@ Use the [completeness audit](references/completeness.md) when planning a full ga
 
 For input, layout and platform verification, use the applicable sections of [platforms](references/platforms.md), including the optional browser gamepad helper.
 
-### 7. Challenge the experience through play and independent review
+### 8. Challenge the experience through play and independent review
 
 Use [playtesting](references/playtesting.md) to observe the first attempt, learning and return. Play the integrated build. Try to break the design with a cheap tactic, a missed cue, a device switch or an interrupted reward. Run the [three-reviewer cycle](references/review.md) for commercial-quality work and requested repeat passes. When implementing, repair, replay and repeat until the reviewers agree on the current build and you can identify no further worthwhile in-scope improvement.
 

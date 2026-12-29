@@ -29,9 +29,13 @@ For an evaluation, use only options already available in the current build. Duri
 
 Replay the same situation with the rule on and off. Compare the same tactics in both versions, then try adapting. For example, does saving a burst for a breach beat firing on a fixed rhythm? How much of that advantage disappears without heat? If all that changes is an occasional trigger release, check whether that rhythm matters to the intended feel. Base a recommendation to keep, simplify or cut the rule on what players gain and lose. Reserve material design changes for the owner.
 
+To see what makes an action worth repeating, try it without a separable incentive such as XP toward a cosmetic unlock. Keep the goal, abilities, immediate feedback and consequences intact. What still feels satisfying? In human playtests, watch for voluntary retries, practice and experimentation. Restore the incentive and check whether it encourages discovery or rewards repeating the easiest task. If earning and spending are central to the activity, judge those choices together.
+
 ## Judge the reward
 
-Record the build, starting state or seed, difficulty, inputs and results. Compare gains and reversals, stalls, time, resources, damage, recovery and effort as relevant. Two tactics can win every fight while one saves an ally. Do players see and value the difference? Does improved speed justify extra inputs? Check whether a new upgrade changes a decision or merely increases a number.
+Record the build, starting state or seed, difficulty, inputs and results. Compare gains and reversals, stalls, time, resources, damage, recovery and effort as relevant. Two tactics can win every fight while one saves an ally. Do players see and value the difference? Does improved speed justify extra inputs?
+
+Does an upgrade change a decision, increase power or both? Show the payoff in play. A stronger weapon might let the player defeat a once formidable enemy in one shot. If enemy health rises in step with damage, check what the player actually gained.
 
 Replay consequential cases through normal controls. If competence requires hidden information, revisit feedback or timing. If an easy routine consistently bypasses the fantasy, revisit incentives or opposition. If a simple tactic delivers the promised power, look for mastery in the larger decision. Avoid making basic actions tedious to manufacture difficulty.
 

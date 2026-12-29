@@ -19,8 +19,8 @@
 </style>
 <header><h1></h1><output></output></header>
 <section>
-	<figure><figcaption><strong>Before</strong><span></span></figcaption><img></figure>
-	<figure><figcaption><strong>After</strong><span></span></figcaption><img></figure>
+	<figure><figcaption><strong></strong><span></span></figcaption><img></figure>
+	<figure><figcaption><strong></strong><span></span></figcaption><img></figure>
 </section>
 <footer>
 	<button id="prev">←</button><button id="play">Play</button><button id="next">→</button>
@@ -34,6 +34,7 @@
 	const play = document.querySelector('#play');
 	const statusLine = document.querySelector('output');
 	const figures = document.querySelectorAll('figure');
+	figures.forEach((figure, i) => figure.querySelector('strong').textContent = clip.panes[i].title);
 	const speed = document.querySelector('select');
 	slider.max = clip.count - 1;
 	let current = 0, playing = false, generation = 0, timer;
@@ -46,9 +47,9 @@
 		playing = run;
 		play.textContent = run ? 'Pause' : 'Play';
 		try {
-			const pair = await Promise.all(['before', 'after'].map(async function (side) {
+			const pair = await Promise.all(clip.panes.map(async function (pane) {
 				const image = new Image();
-				image.src = side + '/' + String(current).padStart(6, '0') + '.png';
+				image.src = pane.folder + '/' + String(current).padStart(6, '0') + '.png';
 				await image.decode();
 				if (image.naturalWidth !== clip.width || image.naturalHeight !== clip.height) throw new Error();
 				return image;
@@ -56,7 +57,7 @@
 			if (request !== generation) return;
 			figures.forEach(function (figure, i) {
 				figure.querySelector('img').replaceWith(pair[i]);
-				figure.querySelector('span').textContent = clip[i ? 'after' : 'before'][current];
+				figure.querySelector('span').textContent = clip.panes[i].labels?.[current] ?? '';
 			});
 			slider.value = current;
 			statusLine.textContent = 'Capture ' + current + ' (0–' + slider.max + ') · +' + (current / clip.fps).toFixed(3) + ' s';

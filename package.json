@@ -6,7 +6,8 @@
 	"scripts": {
 		"apply": "bun scripts/apply.ts",
 		"check:types": "tsc --noEmit",
-		"check:skills": "bun scripts/check-skills.ts",
+		"check:skills": "bun scripts/check-skills.ts && bun scripts/eval-skills.ts check",
+		"eval:skills": "bun scripts/eval-skills.ts",
 		"test": "bun test",
 		"check": "bun run check:types && bun run check:skills && bun test"
 	},

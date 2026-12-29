@@ -38,9 +38,7 @@ Compare effects against the same art direction as the objects producing them. Fo
 
 ## Watch and listen to the integrated build
 
-Listen while idle, exploring and interacting outside combat. Give locations a distinct ambient soundscape. Match contact sounds to material and weight, vary frequent repetitions and confirm consequential actions such as purchases or puzzle changes by ear.
-
-Give the score a recognizable theme with development across menus, play, escalation, resolution and return. Use related but distinguishable cues for navigation, denial, warnings, impacts, damage, power changes and rewards. Listen through a loop boundary, transition, pause, loss, retry and a dense sequence of simultaneous attacks. Check repetition, abrupt cuts, clipping, buried cues, first-gesture audio unlock and saved volume settings. A silent capture leaves the mix unverified.
+[Listen to the mix](audio.md) across quiet scenes, peak action and transitions. Check that cues agree with the visible action and that the score follows play. A silent capture leaves the mix unverified.
 
 Replay the same inputs with matching camera, seed, timing and viewport before and after repairs. Review a clip in real time with sound and in slow motion. Check frame pacing on the live build separately from any fixed-step capture. A smooth simulation can still show two alternating poses.
 

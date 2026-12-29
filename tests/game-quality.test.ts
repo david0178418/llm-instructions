@@ -1,7 +1,43 @@
 import { expect, test } from "bun:test";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+test("blind reviews conceal the source, reverse the same frames and flag judgments that follow screen position", function () {
+	const root = mkdtempSync(join(tmpdir(), "blind-"));
+	const compare = join(import.meta.dir, "../skills/game-quality/scripts/compare.mjs");
+	const run = function (...args: string[]) {
+		const result = Bun.spawnSync([process.execPath, compare, root, ...args]);
+		expect(result.exitCode, result.stderr.toString()).toBe(0);
+		return result.stdout.toString();
+	};
+	const read = function (path: string) { return readFileSync(join(root, "blind", path), "utf8"); };
+	try {
+		for (const side of ["before", "after"]) {
+			mkdirSync(join(root, side));
+			writeFileSync(join(root, side, "frames.json"), JSON.stringify({
+				scene: "Spoiler", engine: "fixture", gamepad: false, width: 320, height: 180, fps: 60,
+				labels: ["Pose " + side],
+			}));
+			writeFileSync(join(root, side, "000000.png"), side);
+		}
+		run("--blind");
+		const left = read("1/left/000000.png");
+		const right = read("1/right/000000.png");
+		expect([left, right].sort()).toEqual(["after", "before"]);
+		expect(read("2/left/000000.png")).toBe(right);
+		expect(read("2/right/000000.png")).toBe(left);
+		for (const round of ["1", "2"]) {
+			expect(read(round + "/review.html")).not.toMatch(/spoiler|before|after/i);
+		}
+		expect(run("--reveal", "left,right")).toContain("Result: " + left);
+		expect(run("--reveal", "right,left")).toContain("Result: " + right);
+		expect(run("--reveal", "left,left")).toContain("inconsistent");
+		expect(run("--reveal", "unknown,tie")).toContain("insufficient evidence");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
 
 const hasExportTools = Bun.which("ffprobe") && Bun.which("shasum") && Bun.which("ffmpeg")
 	&& Bun.spawnSync(["ffmpeg", "-hide_banner", "-filters"]).stdout.toString().includes(" drawtext ")

@@ -47,7 +47,23 @@ Each capture uses a fresh browser and a new destination. A failed run can leave 
 
 ## Review
 
-[compare.mjs](../scripts/compare.mjs) checks matching settings and generates `review.html` using the [viewer](../scripts/viewer.html). Choose one command per capture directory. The helper refuses to overwrite existing outputs.
+### Without revealing the change
+
+For a close judgment such as which turn carries more weight, try a blind comparison before sharing the labeled preview. Choose one question and agree on what would count as better. Keep identifying overlays out of the captures. Use the same controls, framing and timing for both builds.
+
+```bash
+node "$SKILL_DIR/scripts/compare.mjs" "$work" --blind
+# After recording both judgments, give the two picks in round order.
+node "$SKILL_DIR/scripts/compare.mjs" "$work" --reveal left,right
+```
+
+[Blind review](../scripts/blind.mjs) randomly places the first pair and reverses the second. It copies the PNGs into two self-contained folders with neutral viewers. It omits scene names, pose labels and original paths. Check the images themselves for spoilers. Keep the key and original files private. Share only `blind/1/` and then `blind/2/` with the reviewer. Open each folder's `review.html`. Get independent answers before revealing the order or discussing earlier findings. Use fresh contexts for agent reviews when possible.
+
+Record a side and a specific moment for each question and round. Use `tie` for no meaningful difference and `unknown` for insufficient evidence. Reveal each pair separately. A preference that follows the same side of the screen or turns into a tie is inconsistent. Report that disagreement and inspect the moments in play. An agent's preference cannot establish player feel or owner approval.
+
+### With labels and optional export
+
+[compare.mjs](../scripts/compare.mjs) checks matching settings and generates `review.html` using the [viewer](../scripts/viewer.html). After any blind review, choose one labeled command per capture directory. The helper refuses to overwrite existing outputs.
 
 ```bash
 # Local review with an optional protected rectangle
@@ -60,7 +76,7 @@ node "$SKILL_DIR/scripts/compare.mjs" "$work" 50:50:38:4 --export --start 3 \
 
 Omit the optional crop for ordinary review. To protect a region, supply `WIDTH:HEIGHT:X:Y` in screenshot pixels, measured from the top left. With FFmpeg, the helper decodes and hashes that rectangle in every pair of PNGs. A mismatch reports the affected zero-based indices and exits nonzero. The viewer remains available for diagnosis and the export is skipped. Use the whole viewport when comparing identical runs. An exact match applies only to the sampled pixels.
 
-Open the local viewer with both frame directories alongside it. Scrub, step with the arrow keys or slow playback. Cite the scene, side, capture index and pose label, for example “After, Dash drawing 4, capture 3”. Review the actual game at normal speed for pacing, feel and audio. The viewer waits for each image pair and may play slowly.
+Open the local viewer with both frame directories alongside it. Scrub, step with the arrow keys or slow playback. Cite the scene, side, capture index and pose label, for example “After, Dash drawing 4, capture 3”. Review the actual game at normal speed for pacing, feel and audio. The viewer waits for each image pair and may play slowly. For input delay, [measure visual and audio responses](response.md) separately in real time.
 
 With `--export`, use FFmpeg with the drawtext filter, an available font and libx264. The helper writes three more files alongside the viewer.
 

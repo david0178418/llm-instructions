@@ -65,6 +65,7 @@ Each custom skill directory is linked individually. Store source skill directori
 | Evaluate a difficulty spike, player counterplay or an economy | [game-balance](skills/game-balance/SKILL.md) |
 | Review a complete game or compare the same action before and after a change | [game-quality](skills/game-quality/SKILL.md) |
 | Study Steam bestsellers or assess a niche | [steam-market-research](skills/steam-market-research/SKILL.md) |
+| Find stories in recent work, draft game or software marketing content, or evaluate a campaign | [content-marketing](skills/content-marketing/SKILL.md) |
 | Improve a store listing | [steam-store-page](skills/steam-store-page/SKILL.md) |
 | Verify a Steam build, diagnose an install or investigate controller input | [steam-release](skills/steam-release/SKILL.md) |
 | Turn a goal into agreed work or prepare a handoff for another conversation | [goal-planning](skills/goal-planning/SKILL.md) |

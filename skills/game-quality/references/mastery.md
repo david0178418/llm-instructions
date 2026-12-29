@@ -21,6 +21,14 @@ Compare adaptation against the strongest simple routine. Where timing matters, t
 
 Cover the opening, representative middle and late pressure. Include a boundary where the apparent best tactic should fail. Hold gear fixed to isolate execution, then try plausible progression. Separate enemy behavior, roster, equipment and global difficulty. Follow a costly failure through the next viable decision, including recovery from a poor purchase or depleted resources.
 
+## Can players read the opposition?
+
+Watch an opponent notice, decide, commit and recover. Before inspecting internal state, predict its next move from posture, facing, sound and the terrain. Identify the first cue a player can act on and the last useful moment to respond. Repeat in a crowd. Can the player tell who detected them, why an attack landed and what they could try next?
+
+Break contact, change direction behind cover and emerge elsewhere. Watch whether the opponent searches, predicts, gives up or switches targets in a way the player can explain. A guard checking the last doorway gives the player a chance to double back. A turret tracking a hidden turn may make cover feel pointless unless the game establishes how it can sense the player.
+
+Draw enemies through a narrow gap, around an obstacle and across the edge of their pursuit range. Try standing still and repeatedly crossing the boundary. Look for stalled groups, aim snapping, rapid switches between chase and retreat or effortless wins from a safe spot. Check whether different opponents actually demand different responses. For disputed outcomes, use the [enemy fairness comparisons](../../game-balance/references/enemies.md) when available.
+
 ## What would disappear without this rule?
 
 A player might never overheat because the heat rule shapes every shot. Skipping an action can miss that effect. Predict which decision, skill or sensation would disappear if the rule were disabled.

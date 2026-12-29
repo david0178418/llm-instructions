@@ -45,6 +45,8 @@ skills/<name>/SKILL.md     custom skills, including supporting files
 apply.sh                   portable shell entry point
 scripts/apply.ts           planner and deployment implementation
 scripts/check-skills.ts    offline skill and catalog validation
+evals/                     skill selection and behavior exercises
+scripts/eval-skills.ts     prompt preparation and result scoring
 ```
 
 Edit instructions and skills in this repository, then commit and push them to distribute updates. Instruction text is data; applying it does not authorize changing its wording.
@@ -70,8 +72,8 @@ Choose by the requested outcome. Combine a development workflow with subject gui
 
 ### Game development
 
-- [game-quality](skills/game-quality/SKILL.md) covers complete games, focused quality passes, targeted evaluations and matched gameplay previews.
-- [game-balance](skills/game-balance/SKILL.md) investigates difficulty, counterplay, progression and economies. Use it for prototypes that test a tradeoff or challenge. A prototype of movement feel alone needs no balance analysis.
+- [game-quality](skills/game-quality/SKILL.md) covers complete games, focused quality passes, targeted evaluations and matched gameplay previews. Use it to assess whether players can navigate a level, read an opponent or hear a warning in a busy mix.
+- [game-balance](skills/game-balance/SKILL.md) investigates difficulty, enemy fairness, generated runs, progression and economies. Use it for prototypes that test a tradeoff or challenge. A prototype of movement feel alone needs no balance analysis.
 
 ### Commercial workflows
 
@@ -90,11 +92,17 @@ Keep each skill directly under `skills/` so the deployment script can find it. A
 
 After installing development dependencies, run `bun run check:skills`. It checks each skill directory, YAML frontmatter, optional launcher metadata and the catalog above. It follows local Markdown links and heading anchors across skills. Link every reference and helper script from its own skill's `SKILL.md`, directly or through another local guide. Code examples do not count as links.
 
-Periodically try realistic requests in a fresh context, especially after changing descriptions. Start from the descriptions, then follow the selected instructions. Check both a request that should select the skill and a similar one that should stay outside it. For example, compare “Does diving give enough speed to justify losing altitude?” with “Let me try how gliding feels.” Check which guidance was needed, the resulting decision and where the agent stopped.
+Use the [skill evaluations](evals/README.md) to check which skills an agent selects, how well it answers and where it stops. Run `bun run eval:skills list` to choose a request. Compare related cases such as `glide` and `dive` in separate fresh sessions after changing descriptions. Add a case for each new skill. CI validates the cases offline. Scoring actual responses needs a reviewer.
+
+## Gameplay evidence
+
+- [Matched previews](skills/game-quality/references/comparison.md) use the game's Playwright installation and a browser. For an optional blind review, `--blind` produces two anonymous viewers in opposite orders. Record judgments before using `--reveal`. Pixel checks use FFmpeg. The separate labeled `--export` adds a video, numbered frame sheet and candidate checksums, and requires FFmpeg with drawtext and libx264.
+- [Response measurements](skills/game-quality/references/response.md) sample a game-specific visual cue and Web Audio signal against a live input. Use a real-time run separate from the matched captures.
+- The [balance comparator](skills/game-balance/references/experiments.md) can verify planned cases with `--expect` and identify unusual changes with `--details`.
 
 ## Discovery and compatibility
 
-The balance and Steam helpers use Bun's built-in APIs. The [balance comparator](skills/game-balance/references/experiments.md) can verify planned cases with `--expect` and identify unusual changes with `--details`. [Matched gameplay capture](skills/game-quality/references/comparison.md) uses the game's Playwright installation and a browser. Pixel checks use FFmpeg. The optional `--export` adds a labeled video, numbered frame sheet and candidate checksums, and requires FFmpeg with drawtext and libx264. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
+The balance and Steam helpers use Bun's built-in APIs. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
 
 These are native personal discovery locations: [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load), and [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). The global instructions describe when to use a skill; they do not prescribe path searches or discovery fallbacks.
 

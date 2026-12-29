@@ -1,0 +1,25 @@
+# Can the player change the outcome against this opponent?
+
+Start with a specific claim, such as “the gunner never misses after I dodge.” Establish what the enemy is meant to sense, how it attacks and what the player should be able to do about it. A missile that homes after launch and a cannon tracking the target before firing need different comparisons.
+
+## Reconstruct the exchange
+
+Use [paired experiments](experiments.md#establish-a-baseline). Keep the encounter, equipment, crew, starting range and difficulty fixed. Mark when the enemy first has information, selects a target, commits to an action and resolves it. Alongside that timeline, mark when the player gets a usable cue and the latest point a feasible response still works. Include movement startup and projectile travel. A long windup can leave no useful warning if the target only becomes clear at the end.
+
+| Suspect | Vary one thing | Look for |
+| --- | --- | --- |
+| Perception | Repeat a crossing with and without cover. Behind cover, try continuing straight and reversing. Account for exposed parts, sound, scouts and sensors. | Does aim or pursuit follow information the enemy could actually have? Distinguish a prediction from reacting to a hidden turn. |
+| Memory | Reappear in the same place or elsewhere after short and long breaks in contact. Try a target switch on the same bearing. | Last known position, search, forgetting and time to reacquire. Check whether an indirect attack also primes an unrelated direct weapon. |
+| Reaction | Approach a ready opponent from concealment. Repeat while it reloads or finishes another action. | Time from detection to first response and first shot. Separate the decision delay from cooldown, turning and weapon startup. |
+| Tracking | Compare steady crossing in both directions with a reversal after aim settles. Vary range. | Turning limits, lead, correction across a burst and how quickly aim recovers. Measure impacts and damage alongside aim error. |
+| Pursuit | Lead one opponent and then a group through a choke point. Skirt the edge of attack range. | Blocked routes, crowding, rapid target or state changes, repeated free attacks and whether either side can disengage. |
+
+Use observations available in the current build for an evaluation. When enemy knowledge is hidden, state what the behavior suggests and which explanations remain open.
+
+## Find the source of the advantage
+
+Compare no response, a fixed routine and a cue-driven response at plausible delays. Count attempts, hits per shot, damage per exposure, time exposed and what the player gave up to evade. Keep cases with no shots visible. A flanker who forces the gunner to hold fire has achieved something even if accuracy on the remaining shots is high.
+
+Repeat across pilot ranks with identical weapons, then vary the encounter roster or global modifiers separately. A stronger crew might notice sooner, track better or recover faster. More guns covering every escape route can remove counterplay even when each shooter is fair in isolation.
+
+Replay the strongest counterexample through ordinary controls. If moving behind cover works in simulation but the player cannot tell when contact breaks, investigate feedback. If an observable reversal never changes the outcome, isolate tracking, spread and projectile behavior before suggesting a damage change. Preserve deliberate asymmetry and judge it against the choices the game promises.

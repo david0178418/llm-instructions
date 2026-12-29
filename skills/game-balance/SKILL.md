@@ -1,6 +1,6 @@
 ---
 name: game-balance
-description: Investigate difficulty, perceived unfairness, player agency, dominant tactics, progression, economies and risk versus reward. Use for balance reviews, tuning experiments and prototypes testing a tradeoff, challenge or counterplay. Skip prototypes about movement feel or visuals alone.
+description: Investigate difficulty, perceived unfairness, enemy counterplay, player agency, dominant tactics, progression, economies, risk versus reward and the playability or variety of procedurally generated content. Use for balance reviews, tuning experiments and prototypes testing a tradeoff, challenge or counterplay. Skip prototypes about movement feel or visuals alone.
 ---
 
 # Game balance
@@ -20,7 +20,9 @@ Trace the rules actually in effect from setup through resolution. Separate playe
 | Question | Try this | Measure |
 | --- | --- | --- |
 | Can skill turn a fight? | Compare standing still, a cheap repeated action and a timed response to a visible cue. Vary reaction delay and position. | Outcome, cost, margin for error, time from cue to commitment |
+| Is an enemy unfair? | [Trace what the opponent knows](references/enemies.md) during exposure, concealment and a change of direction. Repeat with the same weapons and different crews. | Reaction, tracking error, time to reacquire, actual hits and cost of responding |
 | Where does difficulty jump? | Hold equipment and tactics fixed across neighboring tiers. Then use plausible gear for each tier. Isolate roster, pilot ability and damage modifiers. | Failure location, losses, duration, timeouts, worst maps |
+| Are generated runs playable and varied? | [Sweep seeds](references/generation.md) across supported setups. Follow legal paths through gates and try the same tactic on different layouts. | Unreachable goals, stranded states, repeated decisions and changes of strategy |
 | Is a choice worthwhile? | Compare the safest repeatable route, skipping the feature and using it well. Include a context where the apparent best choice should lose. | Opportunity cost, upside, bad outcomes and viable alternatives |
 | Does a combination crowd out alternatives? | [Isolate the interaction](references/experiments.md#isolate-an-interaction) and try another use of the same budget. | Added benefit, setup cost, new tactics and remaining alternatives |
 | Does the economy sustain meaningful choices? | [Trace each significant resource](references/experiments.md#trace-the-economy-over-time) through struggling and proficient play. | Income after costs, affordable alternatives, time to a useful purchase and unused surplus |

@@ -4,15 +4,24 @@ import { createHash } from 'node:crypto';
 import { createReadStream, linkSync, lstatSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { blindReview, reveal } from './blind.mjs';
 
 const [root, ...args] = process.argv.slice(2);
 const { values: options, positionals: [crop, ...extra] } = parseArgs({
 	args,
 	allowPositionals: true,
-	options: { export: { type: 'boolean' }, start: { type: 'string' }, file: { type: 'string', multiple: true } },
+	options: {
+		export: { type: 'boolean' }, start: { type: 'string' }, file: { type: 'string', multiple: true },
+		blind: { type: 'boolean' }, reveal: { type: 'string' },
+	},
 });
-if (!root || extra.length || (!options.export && (options.start !== undefined || options.file))) {
-	throw new Error('Usage: node compare.mjs DIRECTORY [WIDTH:HEIGHT:X:Y] [--export [--start INDEX] [--file PATH]...]');
+if (!root || extra.length || (!options.export && (options.start !== undefined || options.file))
+	|| (options.blind && options.export) || (options.reveal !== undefined && (crop || options.blind || options.export))) {
+	throw new Error('Usage: node compare.mjs DIRECTORY [WIDTH:HEIGHT:X:Y] [--blind | --export [--start INDEX] [--file PATH]...] or DIRECTORY --reveal PICK1,PICK2');
+}
+if (options.reveal !== undefined) {
+	console.log(reveal(root, options.reveal));
+	process.exit(0);
 }
 
 /** @param {number} index */
@@ -157,12 +166,29 @@ const exportReview = async function () {
 	}
 };
 
-const data = JSON.stringify({ ...before.settings, before: before.labels, after: after.labels }).replaceAll('<', '\\u003c');
 const template = readFileSync(new URL('./viewer.html', import.meta.url), 'utf8');
-const path = join(root, 'review.html');
-if (options.export && !process.exitCode) {
-	if (lstatSync(path, { throwIfNoEntry: false })) throw new Error('Already exists: ' + path);
-	await exportReview();
+/** @param {object} data */
+const viewer = function (data) {
+	return template.replace('/*CAPTURE_DATA*/', () => JSON.stringify(data).replaceAll('<', '\\u003c'));
+};
+if (options.blind) {
+	if (!process.exitCode) {
+		const html = viewer({
+			width, height, count, fps: before.settings.fps, scene: 'Blind comparison',
+			panes: [{ title: 'Left', folder: 'left' }, { title: 'Right', folder: 'right' }],
+		});
+		blindReview(root, Array.from({ length: count }, (_, i) => frameName(i)), html);
+	}
+} else {
+	const path = join(root, 'review.html');
+	if (options.export && !process.exitCode) {
+		if (lstatSync(path, { throwIfNoEntry: false })) throw new Error('Already exists: ' + path);
+		await exportReview();
+	}
+	const panes = [
+		{ title: 'Before', folder: 'before', labels: before.labels },
+		{ title: 'After', folder: 'after', labels: after.labels },
+	];
+	writeFileSync(path, viewer({ ...before.settings, panes }), { flag: 'wx' });
+	console.log(path);
 }
-writeFileSync(path, template.replace('/*CAPTURE_DATA*/', () => data), { flag: 'wx' });
-console.log(path);

@@ -36,6 +36,8 @@ Use [player fantasy](references/player-fantasy.md) to describe the defining expe
 
 Early in development, make a representative sequence playable through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
 
+When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md) that fit the intended experience.
+
 ### 3. Ease new players into the game
 
 **Every complete game needs a deliberate introduction.** Choose its form and pace to suit the genre, audience and player fantasy. Help players find their bearings, see a reason to act and learn enough to make a meaningful choice on their own. Story, guided practice and discovery through play can serve that purpose in any combination.

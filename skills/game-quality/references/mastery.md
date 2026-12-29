@@ -21,6 +21,14 @@ Compare adaptation against the strongest simple routine. Where timing matters, t
 
 Cover the opening, representative middle and late pressure. Include a boundary where the apparent best tactic should fail. Hold gear fixed to isolate execution, then try plausible progression. Separate enemy behavior, roster, equipment and global difficulty. Follow a costly failure through the next viable decision, including recovery from a poor purchase or depleted resources.
 
+## What would disappear without this rule?
+
+A player might never overheat because the heat rule shapes every shot. Skipping an action can miss that effect. Predict which decision, skill or sensation would disappear if the rule were disabled.
+
+For an evaluation, use only options already available in the current build. During authorized implementation, a temporary variant can isolate the rule. If there is no way to disable it without breaking the encounter or changing other rules, explain the limitation and leave the prediction unverified.
+
+Replay the same situation with the rule on and off. Compare the same tactics in both versions, then try adapting. For example, does saving a burst for a breach beat firing on a fixed rhythm? How much of that advantage disappears without heat? If all that changes is an occasional trigger release, check whether that rhythm matters to the intended feel. Base a recommendation to keep, simplify or cut the rule on what players gain and lose. Reserve material design changes for the owner.
+
 ## Judge the reward
 
 Record the build, starting state or seed, difficulty, inputs and results. Compare gains and reversals, stalls, time, resources, damage, recovery and effort as relevant. Two tactics can win every fight while one saves an ally. Do players see and value the difference? Does improved speed justify extra inputs? Check whether a new upgrade changes a decision or merely increases a number.

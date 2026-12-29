@@ -2,6 +2,12 @@
 
 Exercise the primary input on a fresh profile first. Include title, settings, setup, naming, the opening and any tutorial, play, pause, upgrades, results, retry, save and return as required by the [completeness audit](completeness.md) and the brief. Flag missing steps even if the remaining route works. Look for the first point that forces another device. Repeat the journey within the requested scope on each required input. Share game rules while adapting the interaction. For example, a map can snap between locations on a pad, respond to direct clicks on desktop and pan under a finger on mobile.
 
+## Contextual control prompts
+
+Show the actions that matter now without obscuring play. Place prompts near the interaction or in a consistent spot on screen. Distinguish a hold from a tap when it matters. On touch, the labeled control itself can serve as the prompt.
+
+Change focus, open and close a panel, and move into and out of interaction range where applicable. Check that prompts change or disappear as actions become available or unavailable. Follow each displayed prompt and verify the result matches its label. Repeat after switching devices or remapping a control when supported.
+
 ## Couch and controller
 
 - Inspect a TV-shaped view at couch scale, including 1280×720. Limit dense panels, put the objective and immediate threat where they read in motion, keep text clear of the edges and scroll focused rows into view. Check the smallest prompt and longest real label while the scene behind them moves.

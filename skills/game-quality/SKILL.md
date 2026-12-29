@@ -36,6 +36,8 @@ Use [player fantasy](references/player-fantasy.md) to describe the defining expe
 
 Early in development, make a representative sequence playable through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
 
+When a familiar problem arises, check available related owner projects for a proven technique. Compare the constraints that made it work there. Adapt it only if it preserves this game's identity, handling and intended challenge.
+
 When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md) that fit the intended experience.
 
 ### 3. Ease new players into the game
@@ -54,7 +56,7 @@ For complete games that depend on skill, strategy, resource tradeoffs or progres
 
 ### 6. Make presentation and interaction coherent
 
-Carry a single identity through menus, world, characters, animation, HUD, music and sound. Favor rich, high-pigment color with a clear visual hierarchy where the art direction allows. Use [presentation](references/presentation.md) for art and audio briefs, animation checks and the motion sheet helper.
+Carry a single identity through menus, world, characters, animation, HUD, music and sound. Choose color and contrast to serve the intended mood and make priorities clear. When the owner gives a visual reference, establish a benchmark and check it in play before expanding the cast or environment. Use [presentation](references/presentation.md) for art and audio briefs, animation checks and the motion sheet helper.
 
 ### 7. Deliver a complete, dependable game
 

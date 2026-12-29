@@ -4,7 +4,11 @@
 
 Use the [defining playable sequence](player-fantasy.md) as the reference for the cast, settings, title, menus, HUD, rewards, ending and launcher art. Establish silhouette, palette, materials, lighting, perspective, line or brush treatment and scale. Carry a motif through the experience. A story about restoring a forest's voices could add a new instrument and a newly animated animal to the title scene after each rescue.
 
-For **high-pigment color**, use confident, rich local colors, colored shadows and distinct light and dark shapes. Give the player, danger, rewards and scenery separate color roles. Reserve the brightest accents for what matters now. Let the background recede by controlling contrast, detail and saturation. A moonlit forest can have deep ultramarine shadows and a warm pink hero without every leaf glowing. Check a quiet scene and the busiest encounter at play size. Preserve deliberate muted or painterly direction.
+Translate a visual reference into observable qualities of the original work. What gives it its scale, age or energy? Compare proportions, shape language, surface detail, wear, lighting, color, movement and effects. Play one representative sequence from the usual camera before producing variants. A weathered machine can still feel like a toy if it glides across the ground or fires a weightless streak.
+
+Give the player, danger, rewards and scenery distinct visual roles. A muted scene might reserve a bright accent for danger. A vivid scene might separate subjects with light and dark shapes. Check both a quiet moment and the busiest encounter at play size.
+
+For machinery, inspect the silhouette and major forms with surface decoration hidden where practical. Can you tell what it does, how parts attach and move, where an operator fits if needed and how a tool or weapon is supplied? Watch the joints and clearances through the full action.
 
 When producing related assets, reuse one short brief. Specify what stays fixed (reference, proportions, costume, palette, view, lighting, intended size), what changes (action and beat), and what the renderer supplies (shadows, particles, text). Check a sample in the game before commissioning variants. For sprite sheets, specify cell order, facing, clear gutters and complete silhouettes. Inspect actual crops, transparency, pivots, style drift, stray pixels and edge bleed against light and dark scenes.
 
@@ -21,6 +25,16 @@ When producing related assets, reuse one short brief. Specify what stays fixed (
 - Cross movement and action states. Start a cast on the ground, jump while aiming up, sweep across vertical, reverse and land mid-cast. Inspect both directions, near-vertical angles, and losing power or taking a hit mid-action. An airborne pose needs its own balance and legs. For a large reversal, a deliberate break, turn and reacquisition can read better than sweeping through everything behind the player.
 - Track feet, grips, muzzles, trails and target contact frame by frame. Keep damage, collision, sound and the visible active window together. A fading beam should stop dealing damage when it visibly breaks. Check enemies, bosses, companions, background motion, victory and defeat with the same care. Let an important reaction play before despawning or covering it with results.
 - Make force and cost legible. Compare the same move normally and overcharged. Use a clear windup, a brief hit stop or recoil where appropriate, then release. Vary edge softness, transparency, texture, speed and decay so energy reads differently from solid matter. Keep the danger area and the next actionable cue visible through overlapping effects.
+
+### Check weight and contact
+
+For grounded motion, follow a supporting foot relative to the surface as the body shifts weight, pushes off and lands. Check starts, stops, strafes, reversals, turns in place and movement against an obstacle. Match the stride to actual travel after collisions. Compare how bodies of different mass and construction carry momentum while responding to input.
+
+When sliding is hard to judge, measure displacement of the visible contact point relative to the surface during support. Follow the toe once the heel lifts. Separate unintended drift or loss of support from a deliberate skid or airborne phase.
+
+### Trace an effect from source to consequence
+
+Compare effects against the same art direction as the objects producing them. Follow a shot from the moving muzzle through recoil, flight, visible surface impact and decay. Check that different weapon families read distinctly in motion and that smoke, debris or light leave the target and next decision readable. Replay while turning or firing at close range to expose detached trails, hidden impacts and obstructions.
 
 ## Watch and listen to the integrated build
 

@@ -31,7 +31,14 @@ Replay a dry spell and a windfall. Could the unlucky player still progress or ch
 
 Use a short game-specific adapter to run the real simulation and emit two JSON Lines files outside the repo. One file represents each policy or build. Each line records a single boolean or finite numeric outcome. Use stable scenario labels for fixed conditions, strings for seeds and consistent units in metric names. Encode deterministic cases with a case ID as the seed. Include a failure flag when an outcome such as completion time is undefined. Compare conditional metrics separately on an explicitly labeled common subset and disclose exclusions.
 
-For example, for each run the adapter might emit the following records.
+To catch cases skipped by both builds, write `sample.jsonl` from the experiment plan before running either build. List each expected scenario, metric and seed once, without a value. For example, one seed with two outcomes needs two rows.
+
+```jsonl
+{"scenario":"tier-8/standard","seed":"27","metric":"extracted"}
+{"scenario":"tier-8/standard","seed":"27","metric":"squad losses"}
+```
+
+For that seed the adapter might emit these observations.
 
 ```jsonl
 {"scenario":"tier-8/standard","seed":"27","metric":"extracted","value":true}
@@ -41,10 +48,15 @@ For example, for each run the adapter might emit the following records.
 With the skill directory in `skillDir`, compare the two exports. Run again with baseline repeat data to check reproducibility.
 
 ```sh
-bun "$skillDir/scripts/compare.ts" "$work/baseline.jsonl" "$work/candidate.jsonl"
+bun "$skillDir/scripts/compare.ts" "$work/baseline.jsonl" "$work/candidate.jsonl" \
+  --expect "$work/sample.jsonl" --details
 ```
 
-The tool matches by scenario, metric and seed regardless of row order. It rejects empty, duplicate, non-finite, mixed-type and unmatched data. It cannot detect a case omitted from both files. Reconcile counts against the planned sample. A zero exit means a valid comparison. Inspect results for changes.
+Both flags are optional. The tool matches by scenario, metric and seed regardless of row order. It rejects empty, duplicate, non-finite, mixed-type and unmatched data. `--expect` also rejects missing or extra cases against the plan, including whole groups. Without it, reconcile both exports against the plan yourself. A zero exit means a valid comparison. Inspect results for changes.
+
+`--details` lists every seed that switched in each boolean direction. For numbers it reports the 10th, 50th and 90th percentiles of paired changes (candidate minus baseline), linearly interpolated at zero-based positions `(count - 1) × percentile / 100`. It shows the three largest increases and decreases when available, with seeds and both values for replay.
+
+Record consequential thresholds as booleans too. A small increase in repair costs can strand a pilot even if it falls outside the three largest increases. A `stranded` flag lets you find every seed where that outcome changed.
 
 ## Read the result
 

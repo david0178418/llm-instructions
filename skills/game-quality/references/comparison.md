@@ -41,31 +41,35 @@ await capture(chromium, {
 node "$work/play.mjs" "$work/before" "$baselineURL"
 # Rebuild and serve the revised game. Use the same adapter.
 node "$work/play.mjs" "$work/after" "$candidateURL"
-node "$SKILL_DIR/scripts/compare.mjs" "$work" 50:50:38:4
 ```
 
 Each capture uses a fresh browser and a new destination. A failed run can leave partial PNGs. Choose a fresh path on retry. For a missing default Chromium revision, pass a compatible local binary as `launch: { executablePath }` on both runs.
 
 ## Review
 
-[compare.mjs](../scripts/compare.mjs) checks matching settings and generates `review.html` using the [viewer](../scripts/viewer.html). Omit the optional crop for ordinary review. To protect a region, supply `WIDTH:HEIGHT:X:Y` in screenshot pixels, measured from the top left. With FFmpeg, the helper decodes and hashes that rectangle in every pair of PNGs. A mismatch reports the affected zero-based indices and exits nonzero. Use the whole viewport when comparing identical runs. An exact match applies only to the sampled pixels.
+[compare.mjs](../scripts/compare.mjs) checks matching settings and generates `review.html` using the [viewer](../scripts/viewer.html). Choose one command per capture directory. The helper refuses to overwrite existing outputs.
+
+```bash
+# Local review with an optional protected rectangle
+node "$SKILL_DIR/scripts/compare.mjs" "$work" 50:50:38:4
+
+# Or export the review with the same rectangle and the actual candidate inputs
+node "$SKILL_DIR/scripts/compare.mjs" "$work" 50:50:38:4 --export --start 3 \
+  --file "$source" --file "$asset" --file "$bundle" --file "$work/play.mjs"
+```
+
+Omit the optional crop for ordinary review. To protect a region, supply `WIDTH:HEIGHT:X:Y` in screenshot pixels, measured from the top left. With FFmpeg, the helper decodes and hashes that rectangle in every pair of PNGs. A mismatch reports the affected zero-based indices and exits nonzero. The viewer remains available for diagnosis and the export is skipped. Use the whole viewport when comparing identical runs. An exact match applies only to the sampled pixels.
 
 Open the local viewer with both frame directories alongside it. Scrub, step with the arrow keys or slow playback. Cite the scene, side, capture index and pose label, for example “After, Dash drawing 4, capture 3”. Review the actual game at normal speed for pacing, feel and audio. The viewer waits for each image pair and may play slowly.
 
-For a silent side-by-side clip and a twelve-frame sheet, run in the capture directory with FFmpeg and libx264. Label the left view Before and the right view After when sharing.
+With `--export`, use FFmpeg with the drawtext filter, an available font and libx264. The helper writes three more files alongside the viewer.
 
-```bash
-cd "$work"
-fps=$(node -p "require('./before/frames.json').fps")
-ffmpeg -nostdin -v error -xerror -n -framerate "$fps" -i before/%06d.png \
-  -framerate "$fps" -i after/%06d.png \
-  -filter_complex 'hstack=shortest=1,pad=ceil(iw/2)*2:ceil(ih/2)*2' \
-  -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart pair.mp4
-"$SKILL_DIR/scripts/motion-sheet.sh" pair.mp4 3 sheet.png
-```
+- `pair.mp4` plays the whole scene silently at the recorded frame rate. The header labels Before, After and the zero-based capture index.
+- `sheet.png` shows up to twelve consecutive numbered pairs from `--start` (default zero). Pick an index just before the cue.
+- `candidate.sha256` fingerprints the After manifest, its sampled PNGs and each file supplied with `--file`. Paths in the checksum list are absolute. Keep that list local.
 
 ## Preserve the decision
 
-Before showing a candidate, fingerprint the exact source, assets, built files and adapter used for that capture. From the project root, use `shasum -a 256 -- "$source" "$asset" "$bundle" "$work/play.mjs" > "$work/candidate.sha256"` with the actual file list. Use a fresh manifest for each revision. Before committing, run `shasum -a 256 -c "$work/candidate.sha256"` from the same root, then check the staged diff and confirm it contains the reviewed files. Hashes cover only listed files.
+Export before showing the candidate. Supply each relevant source file, asset, built file and adapter from the captured revision. The helper checks for changes during export. It cannot infer which build produced the frames. Before committing, run `shasum -a 256 -c "$work/candidate.sha256"`, check the staged diff and confirm it contains the reviewed files. Hashes cover only listed files.
 
 If the owner accepts some changes and excludes others, keep the original baseline, restore the excluded behavior and compare the final combination. Refresh any affected evidence and respect an explicit approval gate. Keep generated evidence outside version control and stop task-owned servers after capture.

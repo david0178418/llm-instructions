@@ -44,6 +44,7 @@ instructions/grok.md       optional Grok addendum
 skills/<name>/SKILL.md     custom skills, including supporting files
 apply.sh                   portable shell entry point
 scripts/apply.ts           planner and deployment implementation
+scripts/check-skills.ts    offline skill and catalog validation
 ```
 
 Edit instructions and skills in this repository, then commit and push them to distribute updates. Instruction text is data; applying it does not authorize changing its wording.
@@ -87,11 +88,13 @@ Choose by the requested outcome. Combine a development workflow with subject gui
 
 Keep each skill directly under `skills/` so the deployment script can find it. Add a skill when someone would request the task independently and it has a distinct outcome. For a new technique or example within an existing workflow, put the detail in the relevant reference and link it from `SKILL.md` where the decision arises. Keep scope, authorization boundaries and the choice of references in the main file.
 
+After installing development dependencies, run `bun run check:skills`. It checks each skill directory, YAML frontmatter, optional launcher metadata and the catalog above. It follows local Markdown links and heading anchors across skills. Link every reference and helper script from its own skill's `SKILL.md`, directly or through another local guide. Code examples do not count as links.
+
 Periodically try realistic requests in a fresh context, especially after changing descriptions. Start from the descriptions, then follow the selected instructions. Check both a request that should select the skill and a similar one that should stay outside it. For example, compare “Does diving give enough speed to justify losing altitude?” with “Let me try how gliding feels.” Check which guidance was needed, the resulting decision and where the agent stopped.
 
 ## Discovery and compatibility
 
-The balance and Steam helpers use Bun's built-in APIs. Matched game capture uses the game's Playwright installation and a browser. Pixel checks and video export use FFmpeg. These optional tools run only when requested by a workflow. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
+The balance and Steam helpers use Bun's built-in APIs. The [balance comparator](skills/game-balance/references/experiments.md) can verify planned cases with `--expect` and identify unusual changes with `--details`. [Matched gameplay capture](skills/game-quality/references/comparison.md) uses the game's Playwright installation and a browser. Pixel checks use FFmpeg. The optional `--export` adds a labeled video, numbered frame sheet and candidate checksums, and requires FFmpeg with drawtext and libx264. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
 
 These are native personal discovery locations: [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load), and [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). The global instructions describe when to use a skill; they do not prescribe path searches or discovery fallbacks.
 
@@ -112,7 +115,7 @@ git pull --ff-only
 
 Pulling alone does not update copied instruction files. The script never fetches, pulls, commits, or pushes. `--check` compares the machine against this local checkout, not the remote repository.
 
-`--dry-run` reports instruction writes, skill links and removals, Grok settings, state changes, conflicts, and skipped instruction deployment. It creates no destination directories, backups, or state. `--diff` includes instruction and configuration content differences; use it only where displaying those contents is appropriate. Dry run, check, and apply share the same planning logic.
+`--dry-run` identifies the source checkout and shows the current and proposed targets for each planned skill link change. It warns when redirecting managed links to a checkout with a `.git` file, as used by linked worktrees. It also reports instruction writes, Grok settings, state changes, conflicts and skipped instruction deployment. It creates no destination directories, backups, or state. `--diff` includes instruction and configuration content differences; use it only where displaying those contents is appropriate. Dry run, check, and apply share the same planning logic.
 
 | Exit | Meaning |
 | --- | --- |
@@ -184,8 +187,8 @@ bun install --frozen-lockfile
 bun run check
 ```
 
-`bun run check` runs the strict TypeScript typecheck and Bun's integration tests. Only development checks require the packages in `devDependencies`; deployment works without `node_modules`.
+`bun run check` runs the strict TypeScript typecheck, offline skill validation and Bun tests. Only development checks require the packages in `devDependencies`; deployment works without `node_modules`.
 
-CI runs typechecking and the deployment suite on Ubuntu for every push and pull request. Branch pushes and pull requests that change `apply.sh` or `scripts/apply.ts` also run the same checks on macOS. Both platforms use Bun 1.3.14 and the latest stable Bun.
+CI runs the full check on Ubuntu for every push and pull request. Branch pushes and pull requests that change `apply.sh` or `scripts/apply.ts` also run the same checks on macOS. Both platforms use Bun 1.3.14 and the latest stable Bun.
 
-The tests use temporary repositories and home directories to check filesystem behavior, version-1 deployment-state compatibility and execution without Python or installed packages. Verify that each application discovers its instructions and skills in a fresh session on each environment.
+The tests use temporary repositories and home directories to check filesystem behavior, version-1 deployment-state compatibility and execution without Python or installed packages. They also exercise broken skill catalogs and paired balance comparisons. The gameplay export test runs when FFmpeg with drawtext and libx264, ffprobe and shasum are available. Verify that each application discovers its instructions and skills in a fresh session on each environment.

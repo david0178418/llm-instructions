@@ -26,7 +26,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Check shell entry point
         run: bash -n apply.sh
-      - name: Typecheck and test deployment behavior
+      - name: Typecheck, validate skills and run tests
         run: bun run check
       - name: Check whitespace
         run: git diff --check

@@ -9,7 +9,7 @@ description: Preview, deploy, or check personal global instructions and custom s
 
 Use the checkout the user specifies for this operation. Otherwise locate the established long-lived checkout on the target machine using `git worktree list --porcelain` and existing skill link targets such as `<skills-dir>/sync-agent-config`. Verify the repository and branch. For first setup, use the clone intended to stay in place. If the source remains ambiguous, ask before pulling or deploying.
 
-Applying from a temporary worktree can redirect every managed skill even at the same commit. Only do this when the user explicitly selects that worktree for deployment. Explain that removing it will break those links. Previewing it leaves the deployment source unchanged.
+Verify the source checkout in the dry run and compare each skill link's current and proposed targets. Applying from another checkout can redirect every managed skill even at the same commit. The worktree warning is advisory. Deploy from a temporary worktree only when the user explicitly selects it for deployment. Explain that removing it will break those links.
 
 Before changing directories, resolve relative `--config-dir`, `--skills-dir` and environment path overrides against their intended base, normally the original working directory. Keep those absolute destinations throughout preview, apply and check.
 

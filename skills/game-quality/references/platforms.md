@@ -1,10 +1,20 @@
 # Platform checks
 
+## Interpret platform priorities
+
+“Controller first, desktop second, touch if it fits” is a sufficient platform brief. A **primary** target drives layout, camera, pacing and bindings. Co-primary targets each get a first-class design. A **secondary** target needs the full journey using its own controls. A **fallback** can simplify the interface while keeping play viable. “If it fits” makes a target optional. Resolve tradeoffs in favor of the higher priority. Preserve required project support and surface a genuine conflict. Without an explicit ranking, follow the game's established priorities and keep all required targets playable.
+
+| Target | What to design for |
+| --- | --- |
+| Console, couch, TV, gamepad | Read from across the room. Play from title to credits and back without reaching for a pointer or keyboard. |
+| Desktop, PC, keyboard and mouse | Direct pointing, precise aiming, efficient keys, responsive windows and fullscreen. |
+| Mobile, phone, tablet, touch | Thumb reach, simultaneous actions, readable play around fingers, and menus that fit small screens. |
+
 Exercise the primary input on a fresh profile first. Include title, settings, setup, naming, the opening and any tutorial, play, pause, upgrades, results, retry, save and return as required by the [completeness audit](completeness.md) and the brief. Flag missing steps even if the remaining route works. Look for the first point that forces another device. Repeat the journey within the requested scope on each required input. Share game rules while adapting the interaction. For example, a map can snap between locations on a pad, respond to direct clicks on desktop and pan under a finger on mobile.
 
 ## Contextual control prompts
 
-Show the actions that matter now without obscuring play. Place prompts near the interaction or in a consistent spot on screen. Distinguish a hold from a tap when it matters. On touch, the labeled control itself can serve as the prompt.
+Show the actions that matter now without obscuring play. The same button might show “Ⓐ Select” in a list and “Ⓐ Equip” in an item panel. Place prompts near the interaction or in a consistent spot on screen. Distinguish a hold from a tap when it matters. On touch, the labeled control itself can serve as the prompt.
 
 Change focus, open and close a panel, and move into and out of interaction range where applicable. Check that prompts change or disappear as actions become available or unavailable. Follow each displayed prompt and verify the result matches its label. Repeat after switching devices or remapping a control when supported.
 

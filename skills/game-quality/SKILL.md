@@ -1,6 +1,6 @@
 ---
 name: game-quality
-description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, playtesting the opening, player fantasy and mastery, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
+description: Build, finish, polish or evaluate a game to a commercial indie standard. Use for complete games, Steam or Xbox quality targets, playtesting the opening, gameplay loops, player fantasy and mastery, matched gameplay previews and focused follow-ups asking for the same quality review. Keep rough prototypes, isolated fixes and store listings separate.
 ---
 
 # Game quality
@@ -23,7 +23,7 @@ Apply the same rule to ambiguity discovered later, including in review. Pause af
 
 - Preserve specific requests, art direction and existing saves. Apply the priorities below within the requested scope.
 - Treat suggested mechanics and design patterns as optional unless the brief requires them. Judge their fit against the player fantasy, genre, audience and existing systems. Before recommending an addition, identify the moment in play it would improve and how. The absence of an optional mechanic alone is never a finding.
-- For a complete game, own the journey from cold launch through learning, mastery, failure, recovery, payoff and a reason to return. For “same quality pass on these changes,” apply the whole review cycle to the named work and its interactions. For an evaluation, return evidence and findings only. Keep a request to try a rough idea small.
+- For a complete game, own the journey from cold launch through learning, mastery, failure, recovery and payoff. Where the game invites a return, check what draws the player back. For “same quality pass on these changes,” apply the whole review cycle to the named work and its interactions. For an evaluation, return evidence and findings only. Keep a request to try a rough idea small.
 - For a [before/after preview](references/comparison.md), capture the baseline before editing. Keep a preview-only request focused on the selected scene. Honor a requested approval before commit and preserve any parts the owner wants to keep.
 - In Games Playground, check the current catalog and game entry. Locate the actual source behind any redirect and verify the intended repository before editing. Respect the browser build, game-local assets and saves, launcher conventions and production preview. Check what the launcher promises against what ships.
 
@@ -35,11 +35,13 @@ Use [player fantasy](references/player-fantasy.md) to describe the defining expe
 
 ### 2. Prove the appeal before expanding
 
+When planning a complete game, [trace the gameplay loops](references/completeness.md#trace-the-gameplay-loops). What makes the core action worth repeating? How does it serve a session goal? What carries over into the next attempt or session? Verify the connections in play.
+
 Early in development, make a representative sequence playable through the primary controls. Compare two choices from the same situation. Replay at normal speed with sound where applicable. Check distinctiveness, satisfaction, understandable consequences and the desire to try again. During implementation, repair a weak core before expanding content. For an evaluation, examine the equivalent sequence in the existing game.
 
 When a familiar problem arises, check available related owner projects for a proven technique. Compare the constraints that made it work there. Adapt it only if it preserves this game's identity, handling and intended challenge.
 
-When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md). The same guide can help assess how rules interact, what a new ability reveals or when a temporary shift in power pays off.
+When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). Try the same comparison when a reward might mask a dull activity. If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md). The same guide can help assess how rules interact, what a new ability reveals or when a temporary shift in power pays off.
 
 ### 3. Ease new players into the game
 
@@ -53,7 +55,7 @@ Use [mastery](references/mastery.md) to decide what should come naturally and wh
 
 ### 5. Balance power, challenge and choice
 
-For complete games that depend on skill, strategy, resource tradeoffs or progression, run the [mastery comparisons](references/mastery.md#make-controlled-comparisons) during development and again on the final candidate, even if nothing appears broken. For focused work, investigate affected difficulty spikes, dominant strategies, progression traps or disputed tuning within scope. Use `game-balance` for experiment design and sampling when available. Carry the results into review.
+For complete games that depend on skill, strategy, resource tradeoffs or progression, run the [mastery comparisons](references/mastery.md#make-controlled-comparisons) during development and again on the final candidate, even if nothing appears broken. For focused work, investigate affected difficulty spikes, dominant strategies, progression traps or disputed tuning within scope. Where an economy shapes play, trace how earning and spending affect later choices. Use `game-balance` for economy audits, experiment design and sampling when available. Carry the results into review.
 
 ### 6. Make presentation and interaction coherent
 

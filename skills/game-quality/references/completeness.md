@@ -4,6 +4,12 @@ Before building, derive expectations from the brief, genre, platform, launcher p
 
 For each expected capability, record **verified** with the route and result, **missing or incomplete** with player impact, **intentionally omitted** with the design reason, or **inapplicable** with the reason. Mark untested claims **unverified** until exercised. Keep this working assessment in the review context. A missing implementation alone never justifies an exception. Combine screens when that serves the game. Respect explicit product decisions and escalate material changes outside the brief.
 
+## Trace the gameplay loops
+
+Follow one repeated action through a session to a natural stopping point. What feedback makes the action satisfying? How does the result advance a goal the player cares about, including one they set themselves?
+
+Where play continues across sessions, resume and show how something the player learned, earned or changed affects their next attempt. For example, a pilot disables a mech without destroying its jump jets, salvages them after the contract and uses them to flank a convoy on the next sortie. Play through the flank to verify the payoff. In a racing game, remembering a better braking point can be enough. A self-contained story can end with its resolution.
+
 ## Walk through two sessions
 
 - **Cold launch.** Time the wait to first visible response and first usable input on a fresh load. Show progress or activity during a noticeable wait. Try a failed critical asset and an unavailable optional one. Give the player a way to recover from a blocked launch and let play continue where safe.
@@ -19,7 +25,7 @@ For each expected capability, record **verified** with the route and result, **m
 - **Learning from failure.** Where retries matter, measure the time from failure until players can try what they learned. Which steps just make them wait or repeat solved work? A fast respawn can still leave a long walk back to a difficult jump. Choosing a fresh build may be the point of a new run. Where attempts are comparable, check whether players can see genuine progress toward the goal or improvement over a previous best.
 - **Feel.** Try taps, holds, abrupt reversals, precise stops and actions just before and after landing or recovery. Judge response delay, acceleration, turning, input buffering and forgiveness against the intended weight and skill. Check whether a near miss feels explainable and a queued action still makes sense when it fires.
 - **Depth and discovery.** Trace an immediate goal through the next milestone to the long-term payoff. Identify something the player can discover through experimentation or exploration. Compare early, middle and late encounters. Show how growing skill or new capabilities change what the player can do in the role. Estimate how much distinct play the promised experience delivers before repetition sets in. Flag padding and mechanics that run out of uses before the ending.
-- **Pacing and return.** Track where a skill is taught, practiced, combined and tested. Look for sudden demands, long plateaus and stretches without relief. Identify anticipation, surprise, tension and payoff in actual play. Start again and demonstrate what changes through mastery, alternative decisions or new discoveries. Respect a deliberately finite story.
+- **Pacing and return.** Track where a skill is taught, practiced, combined and tested. Look for sudden demands, long plateaus and stretches without relief. Identify anticipation, surprise, tension and payoff in actual play. Where replay matters, try an alternative decision or put a discovery to use on a fresh attempt.
 
 ## Check the production build over time
 

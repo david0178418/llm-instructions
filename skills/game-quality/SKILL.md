@@ -74,6 +74,8 @@ Use the [completeness audit](references/completeness.md) when planning a full ga
 | Desktop, PC, keyboard and mouse | Direct pointing, precise aiming, efficient keys, responsive windows and fullscreen. |
 | Mobile, phone, tablet, touch | Thumb reach, simultaneous actions, readable play around fingers, and menus that fit small screens. |
 
+In menus and during play, show contextual on-screen prompts for key actions. Pair each button glyph or keycap with a short action label. For example, the same button might show “Ⓐ Select” in a list and “Ⓐ Equip” in an item panel. Keep prompts in sync with the current selection, input device and actual bindings.
+
 For input, layout and platform verification, use the applicable sections of [platforms](references/platforms.md), including the optional browser gamepad helper.
 
 ### 8. Challenge the experience through play and independent review

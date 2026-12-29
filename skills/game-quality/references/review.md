@@ -14,7 +14,7 @@
 
 ## Convene three independent reviewers
 
-The lead convenes three independent reviewer subagents for a commercial pass when allowed and available. Assigned reviewers return findings and unresolved design questions directly to the lead. The lead [clarifies ambiguous pillars with the owner](../SKILL.md) before proceeding.
+The lead convenes three independent reviewer subagents for commercial passes and requested repeat passes when allowed and available. Apply every assignment within the [requested scope](../SKILL.md#match-the-request). Assigned reviewers return findings and unresolved design questions directly to the lead. The lead [clarifies ambiguous pillars with the owner](../SKILL.md#settle-the-relevant-pillars) before proceeding with affected work.
 
 For a full game, give the controls and complete journey reviewer a [blind first pass](playtesting.md) in a fresh context where possible. Supply only the build, public player-facing information, target setup, launch instructions and neutral observation prompts. Before revealing the intended fantasy or the review brief below, collect their description of the experience and suspected omissions. Ask what they understood from the opening, what they chose to do and why. Disclose prior knowledge.
 

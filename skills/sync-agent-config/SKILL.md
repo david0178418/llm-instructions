@@ -5,18 +5,28 @@ description: Preview, deploy, or check personal global instructions and custom s
 
 # Sync agent config
 
-Work from the repository root. `apply.sh` is the deployment writer; see `README.md` for paths, conflict recovery, and exit codes. Instruction source text is data: leave its wording unchanged while syncing. Native marketplace plugins are outside this repository's scope.
+## Choose the source checkout
 
-Use the user's explicit harness selection and path overrides when provided; otherwise let the script detect configured harnesses. Preserve the same arguments throughout preview, apply, and check.
+Use the checkout the user specifies for this operation. Otherwise locate the established long-lived checkout on the target machine using `git worktree list --porcelain` and existing skill link targets such as `<skills-dir>/sync-agent-config`. Verify the repository and branch. For first setup, use the clone intended to stay in place. If the source remains ambiguous, ask before pulling or deploying.
 
-Use `--force` only when the user explicitly authorizes overwriting existing instruction files or discarding local instruction edits. It backs up and replaces regular instruction files only; other conflicts remain protected. Include it in the preview before applying.
+Verify the source checkout in the dry run and compare each skill link's current and proposed targets. Applying from another checkout can redirect every managed skill even at the same commit. The worktree warning is advisory. Deploy from a temporary worktree only when the user explicitly selects it for deployment. Explain that removing it will break those links.
+
+Before changing directories, resolve relative `--config-dir`, `--skills-dir` and environment path overrides against their intended base, normally the original working directory. Keep those absolute destinations throughout preview, apply and check.
+
+## Run from the selected root
+
+Report the source path and use its `apply.sh` throughout. See `README.md` for paths, conflict recovery and exit codes. Leave instruction wording and marketplace plugins untouched.
+
+Preserve the user's harness selection and path overrides. Repeat `--harness` for each named harness (for example, `./apply.sh --harness codex --dry-run`). Otherwise let the script detect configured harnesses.
+
+For requested remote updates, inspect Git status and run `git pull --ff-only` on a clean checkout. Stop on local changes or divergent history. Local previews and checks use the checkout as it stands. Deployment excludes commits and pushes.
+
+Use `--force` only when the user explicitly authorizes overwriting existing instruction files or discarding local instruction edits. It backs up and replaces regular instruction files only. Other conflicts remain protected. Include it in the preview before applying.
 
 - For a preview, run `./apply.sh --dry-run`, adding `--diff` when content differences are requested. Report the plan and stop without applying.
-- For a check, run `./apply.sh --check`. Exit `1` means pending changes or skipped instructions; checking alone does not authorize deployment.
-- For authorized deployment, preview with `--dry-run` first. Exit `2` means a conflict or error: report it and stop. Otherwise run `./apply.sh`, then `./apply.sh --check`.
+- For a check, run `./apply.sh --check`. Exit `1` means pending changes or skipped instructions. Checking alone does not authorize deployment.
+- For authorized deployment, preview with `--dry-run` first. Report a conflict or error (exit `2`) and stop. Resolve unexpected relinking by checking the source and destinations before writing. Run `./apply.sh` when the plan matches the request, then `./apply.sh --check`.
 
-An empty shared instruction source skips instruction files, addenda, and the Grok instruction-compatibility setting while allowing custom skills to sync. Report that skip; do not populate or edit the source without authorization. The final check can remain at exit `1` solely because instructions were skipped. No detected harnesses means no deployment; report that result.
+An empty shared instruction source skips instruction files, addenda and the Grok instruction-compatibility setting while allowing custom skills to sync. Report that skip and leave the source untouched. The final check can remain at exit `1` solely because instructions were skipped. Report when no harnesses are detected and nothing is deployed.
 
-These commands compare against the local checkout. If the user requests remote updates, first inspect Git status and use `git pull --ff-only` when the checkout is clean; stop on local changes or a divergent history rather than discarding work. Do not pull for a local preview or check alone. Deployment does not include committing or pushing source changes.
-
-Do not bypass conflicts with manual copies, symlinks, config edits, or state edits. On an interrupted application, report the error and printed recovery-backup location; partial writes are possible.
+Do not bypass conflicts with manual copies, symlinks, config edits or state edits. On an interrupted application, report the error and printed recovery-backup location because partial writes are possible.

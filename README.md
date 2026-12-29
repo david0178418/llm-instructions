@@ -12,7 +12,7 @@ Python and a separate Node executable are not required. `apply.sh` launches the 
 
 ## First setup
 
-Install your chosen applications and their native marketplace plugins normally, then clone this repository:
+Install your chosen applications and their native marketplace plugins normally, then clone this repository into a location you intend to keep.
 
 ```bash
 git clone <repository-url> ~/llm-instructions
@@ -44,6 +44,7 @@ instructions/grok.md       optional Grok addendum
 skills/<name>/SKILL.md     custom skills, including supporting files
 apply.sh                   portable shell entry point
 scripts/apply.ts           planner and deployment implementation
+scripts/check-skills.ts    offline skill and catalog validation
 ```
 
 Edit instructions and skills in this repository, then commit and push them to distribute updates. Instruction text is data; applying it does not authorize changing its wording.
@@ -60,21 +61,40 @@ Each custom skill directory is linked individually. Store source skill directori
 
 ## Choosing a skill
 
-| Request | Skill |
-| --- | --- |
-| Evaluate a difficulty spike, player counterplay or an economy | [game-balance](skills/game-balance/SKILL.md) |
-| Review a complete game or compare the same action before and after a change | [game-quality](skills/game-quality/SKILL.md) |
-| Study Steam bestsellers or assess a niche | [steam-market-research](skills/steam-market-research/SKILL.md) |
-| Find stories in recent work, draft game or software marketing content, or evaluate a campaign | [content-marketing](skills/content-marketing/SKILL.md) |
-| Improve a store listing | [steam-store-page](skills/steam-store-page/SKILL.md) |
-| Verify a Steam build, diagnose an install or investigate controller input | [steam-release](skills/steam-release/SKILL.md) |
-| Turn a goal into agreed work or prepare a handoff for another conversation | [goal-planning](skills/goal-planning/SKILL.md) |
-| Carry an authorized change through review and delivery | [project-delivery](skills/project-delivery/SKILL.md) |
-| Apply or verify this checkout's configuration | [sync-agent-config](skills/sync-agent-config/SKILL.md) |
+Choose by the requested outcome. Combine a development workflow with subject guidance where both apply. An evaluation can use the relevant subject skill on its own.
 
-The balance and Steam helpers use Bun's built-in APIs. Matched game capture uses the game's Playwright installation and a browser. Pixel checks and video export use FFmpeg. These optional tools run only when requested by a workflow. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
+### Development workflows
+
+- [goal-planning](skills/goal-planning/SKILL.md) turns a goal into agreed work, approved tickets or a handoff for another conversation.
+- [project-delivery](skills/project-delivery/SKILL.md) carries an authorized implementation through review, validation and PR delivery.
+
+### Game development
+
+- [game-quality](skills/game-quality/SKILL.md) covers complete games, focused quality passes, targeted evaluations and matched gameplay previews.
+- [game-balance](skills/game-balance/SKILL.md) investigates difficulty, counterplay, progression and economies. Use it for prototypes that test a tradeoff or challenge. A prototype of movement feel alone needs no balance analysis.
+
+### Commercial workflows
+
+- [steam-market-research](skills/steam-market-research/SKILL.md) studies bestsellers and assesses niches.
+- [content-marketing](skills/content-marketing/SKILL.md) finds stories in recent work, drafts game or software marketing content and evaluates campaigns.
+- [steam-store-page](skills/steam-store-page/SKILL.md) improves a Steam listing and diagnoses shopper behavior.
+- [steam-release](skills/steam-release/SKILL.md) verifies build delivery and diagnoses installation, Steam Input and runtime failures.
+
+### Configuration
+
+- [sync-agent-config](skills/sync-agent-config/SKILL.md) previews, checks or deploys personal configuration from the selected checkout.
+
+## Maintaining skills
+
+Keep each skill directly under `skills/` so the deployment script can find it. Add a skill when someone would request the task independently and it has a distinct outcome. For a new technique or example within an existing workflow, put the detail in the relevant reference and link it from `SKILL.md` where the decision arises. Keep scope, authorization boundaries and the choice of references in the main file.
+
+After installing development dependencies, run `bun run check:skills`. It checks each skill directory, YAML frontmatter, optional launcher metadata and the catalog above. It follows local Markdown links and heading anchors across skills. Link every reference and helper script from its own skill's `SKILL.md`, directly or through another local guide. Code examples do not count as links.
+
+Periodically try realistic requests in a fresh context, especially after changing descriptions. Start from the descriptions, then follow the selected instructions. Check both a request that should select the skill and a similar one that should stay outside it. For example, compare “Does diving give enough speed to justify losing altitude?” with “Let me try how gliding feels.” Check which guidance was needed, the resulting decision and where the agent stopped.
 
 ## Discovery and compatibility
+
+The balance and Steam helpers use Bun's built-in APIs. The [balance comparator](skills/game-balance/references/experiments.md) can verify planned cases with `--expect` and identify unusual changes with `--details`. [Matched gameplay capture](skills/game-quality/references/comparison.md) uses the game's Playwright installation and a browser. Pixel checks use FFmpeg. The optional `--export` adds a labeled video, numbered frame sheet and candidate checksums, and requires FFmpeg with drawtext and libx264. The [ECSpresso plugin](https://github.com/DeeGeeGames/ecspresso#ai-coding-assistant-skills) distributes its own development and audit skills separately.
 
 These are native personal discovery locations: [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load), and [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). The global instructions describe when to use a skill; they do not prescribe path searches or discovery fallbacks.
 
@@ -83,6 +103,8 @@ When upgrading from the old Codex destination, application first plans links in 
 For selected Grok configurations, the script sets the boolean `[compat.claude] agents = false` in `config.toml` to avoid loading the shared global policy twice through Claude compatibility. It validates TOML before and after the edit and preserves unrelated values and formatting. Unusual valid layouts that cannot be safely edited are reported as conflicts; set that flag manually in those cases. This setting concerns instruction compatibility, not plugin installation.
 
 ## Updates and preview
+
+Run updates from the established long-lived checkout on the target machine. Check `git worktree list --porcelain` and existing skill link targets if unsure. A dry run from a temporary worktree is safe for inspecting its plan. Applying there can redirect every managed skill to that worktree, even at the same commit. Removing the worktree would then break those links.
 
 ```bash
 git pull --ff-only
@@ -93,7 +115,7 @@ git pull --ff-only
 
 Pulling alone does not update copied instruction files. The script never fetches, pulls, commits, or pushes. `--check` compares the machine against this local checkout, not the remote repository.
 
-`--dry-run` reports instruction writes, skill links and removals, Grok settings, state changes, conflicts, and skipped instruction deployment. It creates no destination directories, backups, or state. `--diff` includes instruction and configuration content differences; use it only where displaying those contents is appropriate. Dry run, check, and apply share the same planning logic.
+`--dry-run` identifies the source checkout and shows the current and proposed targets for each planned skill link change. It warns when redirecting managed links to a checkout with a `.git` file, as used by linked worktrees. It also reports instruction writes, Grok settings, state changes, conflicts and skipped instruction deployment. It creates no destination directories, backups, or state. `--diff` includes instruction and configuration content differences; use it only where displaying those contents is appropriate. Dry run, check, and apply share the same planning logic.
 
 | Exit | Meaning |
 | --- | --- |
@@ -165,8 +187,8 @@ bun install --frozen-lockfile
 bun run check
 ```
 
-`bun run check` runs the strict TypeScript typecheck and Bun's integration tests. Only development checks require the packages in `devDependencies`; deployment works without `node_modules`.
+`bun run check` runs the strict TypeScript typecheck, offline skill validation and Bun tests. Only development checks require the packages in `devDependencies`; deployment works without `node_modules`.
 
-CI runs typechecking and the deployment suite on Ubuntu for every push and pull request. Branch pushes and pull requests that change `apply.sh` or `scripts/apply.ts` also run the same checks on macOS. Both platforms use Bun 1.3.14 and the latest stable Bun.
+CI runs the full check on Ubuntu for every push and pull request. Branch pushes and pull requests that change `apply.sh` or `scripts/apply.ts` also run the same checks on macOS. Both platforms use Bun 1.3.14 and the latest stable Bun.
 
-The tests use temporary repositories and home directories to check filesystem behavior, version-1 deployment-state compatibility and execution without Python or installed packages. Verify that each application discovers its instructions and skills in a fresh session on each environment.
+The tests use temporary repositories and home directories to check filesystem behavior, version-1 deployment-state compatibility and execution without Python or installed packages. They also exercise broken skill catalogs and paired balance comparisons. The gameplay export test runs when FFmpeg with drawtext and libx264, ffprobe and shasum are available. Verify that each application discovers its instructions and skills in a fresh session on each environment.

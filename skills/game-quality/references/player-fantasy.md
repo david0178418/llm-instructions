@@ -2,7 +2,7 @@
 
 ## Describe the experience from inside the game
 
-Use the owner's words. Write a few first-person sentences covering the scales that matter. A genre, camera angle or emotion such as excitement leaves the experience open. If any pillar is ambiguous, [ask the owner before proceeding](../SKILL.md). For example, “When battle starts, should I feel responsible for maneuvering my own capital ship or directing the whole fleet?” The answer changes what the player watches, commands and learns.
+Use the owner's words. Write a few first-person sentences covering the scales that matter. A genre, camera angle or emotion such as excitement leaves the experience open. If a pillar in scope is ambiguous, [ask the owner before proceeding](../SKILL.md#settle-the-relevant-pillars). For example, “When battle starts, should I feel responsible for maneuvering my own capital ship or directing the whole fleet?” The answer changes what the player watches, commands and learns.
 
 Work out these details from the settled direction. Keep them in the working context.
 

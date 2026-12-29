@@ -12,6 +12,10 @@ Where play continues across sessions, resume and show how something the player l
 
 ## Walk through two sessions
 
+For a complete game, wait at a title screen for a deliberate Start or Continue before live play. A launcher tile alone is insufficient. Flag a bypass unless the brief or a deliberate, justified design calls for it.
+
+Every complete game needs an opening that helps newcomers find their bearings, see a reason to act and learn enough to choose on their own. Choose the form and pace to suit the game. A wordless puzzle can start immediately with a move that reveals a rule. A distress call might give a new commander one ship to protect while they learn to issue orders. Flag a jump into the full demands of play without preparation, even with a title screen and controls list.
+
 - **Cold launch.** Time the wait to first visible response and first usable input on a fresh load. Show progress or activity during a noticeable wait. Try a failed critical asset and an unavailable optional one. Give the player a way to recover from a blocked launch and let play continue where safe.
 - **Title and main menu.** Establish identity and atmosphere before play. Offer an obvious Start or New Game, Continue when progress exists, settings and reachable credits with relevant attributions. A single title scene can host these choices. Leave the screen idle, then confirm once. No lost turns, incoming damage or accidental first action should result.
 - **Settings.** Let players adjust music and effects independently where both exist, inspect controls and change relevant display and input options. Try a change before and during play, cancel where offered, then relaunch to verify saved preferences.

@@ -1,0 +1,15 @@
+# Store copy and assets
+
+Check the current requirements for each requested slot. Review the capsule, opening copy and first gameplay together when assessing the whole page.
+
+## Capsules, screenshots and trailers
+
+- **Capsules.** Use recognizable game art and the title. Adapt the composition for wide and vertical slots. Inspect the small capsule at search-result size for legibility. Check Valve's current templates and text rules for each slot, including the library hero's separate logo overlay. [Capsule design examples](https://howtomarketagame.com/2020/10/28/trends-for-steam-capsule-design/) · [Graphical assets](https://partner.steamgames.com/doc/store/assets)
+- **Screenshots.** Supply at least five genuine captures tagged Gameplay. Steam uses the first five with that tag elsewhere in the store. Show different parts of play, including what the player controls and what changes between encounters. Keep informative HUD or distinctive menus visible. Mark age suitability accurately. Valve's asset guide recommends four or more all-ages shots where possible. Its review guide asks mature games for at least five all-ages shots for broader placement. [Store graphical assets](https://partner.steamgames.com/doc/store/assets/standard) · [Store review process](https://partner.steamgames.com/doc/store/Review_Process)
+- **Trailer.** Lead with gameplay that makes sense muted. Steam builds its six-second microtrailer from six one-second clips across the first visible video. Check the opening, the gameplay throughout, and the generated loop where available. A gameplay trailer is recommended for Coming Soon. Build review requires a trailer marked Gameplay, processed and visible on the store. [Steam trailers](https://partner.steamgames.com/doc/store/trailer) · [Coming Soon](https://partner.steamgames.com/doc/store/coming_soon) · [Build review](https://partner.steamgames.com/doc/store/Review_Process)
+
+## Copy, tags and languages
+
+- **Copy.** Put the genre, a concrete player action, and its distinctive payoff in the short description. Use the current editor's character limit. Build About This Game around decisions the player actually makes. A short gameplay loop can demonstrate a mechanic that a still cannot convey. [Written descriptions](https://partner.steamgames.com/doc/store/page/description) · [Embedded media](https://partner.steamgames.com/doc/store/page/assets)
+- **Tags.** Choose tags the build earns and compare them with games that share its mechanics or audience. The top five should describe the game together. Some filters prioritize the first 15, and the top 20 determine which tag pages can feature the game. Order them by relevance and use the Tag Wizard's similarly tagged games to spot mismatches. [Steam tags](https://partner.steamgames.com/doc/store/tags)
+- **Languages.** Use regional wishlists, sales, and player feedback to prioritize localized copy and media containing text or speech. Verify the interface, subtitle, and audio languages against the intended build. Steam uses the declared in-game language support for discovery. [Localization and languages](https://partner.steamgames.com/doc/store/localization)

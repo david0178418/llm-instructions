@@ -125,6 +125,33 @@ test("fresh install previews without writes and repeated application is a no-op"
 	expect(fixture.tree()).toEqual(installed);
 });
 
+test("a worktree preview distinguishes new skill links from managed redirects without writing", function () {
+	fixture.write(join(fixture.repo, ".git"), "gitdir: ../main/.git/worktrees/preview\n");
+	const args = ["--harness", "codex", "--dry-run"];
+	const dest = join(fixture.home, ".agents/skills/sync-agent-config");
+	const proposed = join(fixture.repo, "skills/sync-agent-config");
+	const fresh = fixture.run(args);
+	expect(fresh.stdout).toContain(`Source checkout: ${fixture.repo}`);
+	expect(fresh.stdout).toContain(`Would link skill: ${dest}\n  Current target: (none)\n  Proposed target: ${proposed}`);
+	expect(fresh.stdout).not.toContain("Warning:");
+	expectAbsent(fixture.home);
+
+	const current = join(fixture.base, "main/skills/sync-agent-config");
+	mkdirSync(dirname(dest), { recursive: true });
+	symlinkSync(relative(dirname(dest), current), dest);
+	fixture.write(join(fixture.home, ".local/state/llm-instructions/state.json"), JSON.stringify({
+		version: 1, entries: { [dest]: { kind: "skill", target: current } },
+	}));
+	const before = fixture.tree();
+	const redirect = fixture.run(args);
+	expect(redirect.stdout).toContain(`Would link skill: ${dest}\n  Current target: ${current}\n  Proposed target: ${proposed}`);
+	expect(redirect.stdout).toContain("temporary worktree");
+	expect(fixture.tree()).toEqual(before);
+	fixture.run(["--harness", "codex"]);
+	expect(readlinkSync(dest)).toBe(proposed);
+	expect(fixture.run(args).stdout).not.toContain("Warning:");
+});
+
 test("addenda and shared instructions update, with replaced contents backed up", function () {
 	const add = join(fixture.repo, "instructions/codex.md");
 	writeFileSync(add, "Codex specifics.\n");

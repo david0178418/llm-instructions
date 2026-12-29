@@ -276,7 +276,8 @@ const main = function (): number {
 		console.log("usage: apply.sh [--check | --dry-run] [--diff] [--force] [--harness claude|codex|grok] [--config-dir HARNESS=PATH] [--skills-dir HARNESS=PATH]\n\nDetect configured harnesses by default; repeat --harness to select explicitly.\n--check exits 1 for pending changes or skipped instructions; --dry-run (-n) writes nothing.\n--diff includes content differences.\n--force overwrites differing regular instruction files with recovery backups; other conflicts remain protected.\nConflicts and errors exit 2.");
 		return 0;
 	}
-	if (values.check && values["dry-run"]) throw new Error("--check and --dry-run are mutually exclusive");
+	const preview = values["dry-run"];
+	if (values.check && preview) throw new Error("--check and --dry-run are mutually exclusive");
 	const selectedArguments: Harness[] = [];
 	for (const name of values.harness ?? []) {
 		if (!isHarness(name)) throw new Error(`unknown harness: ${name}`);
@@ -308,6 +309,7 @@ const main = function (): number {
 	const harnesses: readonly Harness[] = ["claude", "codex", "grok"];
 	const selected = selectedArguments.length ? selectedArguments : harnesses.filter(function (name) { return fileStat(dirs[name])?.isDirectory(); });
 	console.log(`${selectedArguments.length ? "Selected" : "Detected"} harnesses: ${selected.join(", ") || "none"}`);
+	if (preview) console.log(`Source checkout: ${ROOT}`);
 	if (!selected.length) {
 		console.log("No changes: no configured harnesses detected. Use --harness to install explicitly.");
 		return 0;
@@ -425,7 +427,19 @@ const main = function (): number {
 		}
 	}
 	const stateChanged = !isDeepStrictEqual(entries, nextEntries);
-	for (const action of actions) console.log(`Would ${action.description}: ${action.path}`);
+	const redirecting = preview && actions.some(function ({ before, after }) {
+		return before.kind === "link" && after.kind === "link";
+	});
+	// A .git file is typical of linked worktrees, but says nothing about their lifetime.
+	if (redirecting && lstatSync(join(ROOT, ".git"), { throwIfNoEntry: false })?.isFile()) {
+		console.log("Warning: Applying would redirect managed skill links to this checkout. If this is a temporary worktree, removing it will break those links.");
+	}
+	for (const { description, path, before, after } of actions) {
+		console.log(`Would ${description}: ${path}`);
+		if (!preview || (after.kind !== "link" && after.kind !== "missing")) continue;
+		console.log(`  Current target: ${before.kind === "link" ? linkTarget(path, before.target) : "(none)"}`);
+		console.log(`  Proposed target: ${after.kind === "link" ? after.target : "(none)"}`);
+	}
 	if (stateChanged) console.log(`Would update deployment state: ${statePath}`);
 	if (errors.length) {
 		for (const error of errors) console.error("Conflict: " + error);
@@ -434,7 +448,7 @@ const main = function (): number {
 	}
 	if (!actions.length && !stateChanged) console.log("No changes" + (skipped ? " to eligible files; instruction deployment remains skipped." : "; selected harnesses match this checkout."));
 	if (values.check) return actions.length || stateChanged || skipped ? 1 : 0;
-	if (values["dry-run"] || (!actions.length && !stateChanged)) return 0;
+	if (preview || (!actions.length && !stateChanged)) return 0;
 	if (!sameSnapshot(snapshot(statePath), stateBefore)
 		|| actions.some(function (action) { return !sameSnapshot(snapshot(action.path), action.before); })) {
 		throw new Error("configuration changed after planning; nothing applied, rerun dry run");

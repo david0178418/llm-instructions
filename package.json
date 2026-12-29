@@ -6,11 +6,13 @@
 	"scripts": {
 		"apply": "bun scripts/apply.ts",
 		"check:types": "tsc --noEmit",
+		"check:skills": "bun scripts/check-skills.ts",
 		"test": "bun test",
-		"check": "bun run check:types && bun test"
+		"check": "bun run check:types && bun run check:skills && bun test"
 	},
 	"devDependencies": {
 		"@types/bun": "^1.3.14",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"yaml": "^2.9.1"
 	}
 }

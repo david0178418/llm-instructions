@@ -11,6 +11,8 @@ Match the request. An analysis ends with evidence and recommendations. For a pro
 
 ## Diagnose the rule
 
+Choose comparisons that fit the player fantasy, genre, audience and existing systems. Before proposing a mechanic, explain which decision or outcome it would improve for the player. The absence of an optional mechanic alone is never a balance finding.
+
 When results alone leave a balance question open, trace the moment the player commits and the next chance to respond. Use the relevant properties to choose a comparison.
 
 | Property | What to investigate |
@@ -34,6 +36,8 @@ Trace the rules actually in effect from setup through resolution. Separate playe
 | Can skill turn a fight? | Compare standing still, a cheap repeated action and a timed response to a visible cue. Vary reaction delay and position. | Outcome, cost, margin for error, time from cue to commitment |
 | Where does difficulty jump? | Hold equipment and tactics fixed across neighboring tiers. Then use plausible gear for each tier. Isolate roster, pilot ability and damage modifiers. | Failure location, losses, duration, timeouts, worst maps |
 | Is a choice worthwhile? | Compare the safest repeatable route, skipping the feature and using it well. Include a context where the apparent best choice should lose. | Opportunity cost, upside, bad outcomes and viable alternatives |
+| Does a combination crowd out alternatives? | [Isolate the interaction](references/experiments.md#isolate-an-interaction) and try another use of the same budget. | Added benefit, setup cost, new tactics and remaining alternatives |
+| Do random rewards stall progress? | [Follow reward sequences](references/experiments.md#follow-reward-sequences) across comparable runs. | Waits for useful rewards, windfalls and options during a drought |
 | Can a transition renew a benefit indefinitely? | Compare ordinary play with repeatedly exiting and reboarding, swapping gear or forms, reopening a menu or cancelling and restarting an action over the same interval. | Protection uptime, cooldowns, resources, targeting resets, costs avoided and objective progress |
 | Can a run recover? | Follow legal purchases, travel, failures and reloads into the next decision. Try the last affordable move. | Available work at arrival, debt, time to recover, irreversible losses and dead ends |
 

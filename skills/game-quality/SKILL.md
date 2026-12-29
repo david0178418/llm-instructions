@@ -22,6 +22,7 @@ Apply the same rule to ambiguity discovered later, including in review. Pause af
 ## Respect the request
 
 - Preserve specific requests, art direction and existing saves. Apply the priorities below within the requested scope.
+- Treat suggested mechanics and design patterns as optional unless the brief requires them. Judge their fit against the player fantasy, genre, audience and existing systems. Before recommending an addition, identify the moment in play it would improve and how. The absence of an optional mechanic alone is never a finding.
 - For a complete game, own the journey from cold launch through learning, mastery, failure, recovery, payoff and a reason to return. For “same quality pass on these changes,” apply the whole review cycle to the named work and its interactions. For an evaluation, return evidence and findings only. Keep a request to try a rough idea small.
 - For a [before/after preview](references/comparison.md), capture the baseline before editing. Keep a preview-only request focused on the selected scene. Honor a requested approval before commit and preserve any parts the owner wants to keep.
 - In Games Playground, check the current catalog and game entry. Locate the actual source behind any redirect and verify the intended repository before editing. Respect the browser build, game-local assets and saves, launcher conventions and production preview. Check what the launcher promises against what ships.
@@ -38,7 +39,7 @@ Early in development, make a representative sequence playable through the primar
 
 When a familiar problem arises, check available related owner projects for a proven technique. Compare the constraints that made it work there. Adapt it only if it preserves this game's identity, handling and intended challenge.
 
-When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md) that fit the intended experience.
+When a rule seems redundant or tedious, [compare play with and without it](references/mastery.md#what-would-disappear-without-this-rule). If play feels repetitive because a meaningful choice is missing, [explore alternative mechanics](references/mechanics.md). The same guide can help assess how rules interact, what a new ability reveals or when a temporary shift in power pays off.
 
 ### 3. Ease new players into the game
 

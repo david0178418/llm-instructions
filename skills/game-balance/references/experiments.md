@@ -9,6 +9,16 @@
 - Model what a player could observe. Specify reaction delay, aiming error and limits on simultaneous actions. Separately label any idealized controller used to explore the ceiling. A mirror matchup may need swapped sides to expose spawn advantage.
 - Include representative early, typical and late cases plus suspected boundaries. Enumerate small rosters or travel graphs when practical. For larger spaces preselect a varied sample, justify coverage and reserve fresh cases for confirmation. Keep deliberately difficult examples separate from representative samples. Repeated frames or retries on one map do not supply independent maps.
 
+## Isolate an interaction
+
+When two effects could work together, compare matched starts with neither, each alone and both. Hold tactics steady and compare the benefit of adding the first effect with and without the second. Then try a tactic the combination enables. Check how players can assemble it in ordinary play and compare another use of the same time, slots or resources. A large payoff can reward discovery. Look for situations where choosing differently still pays.
+
+## Follow reward sequences
+
+When rewards vary by chance, define what counts as useful for the player's goal and how long to observe each run. Keep rewards in order. Alongside the average payout, report typical and longest waits in time or eligible opportunities, how many runs yielded nothing useful and how much rare windfalls contributed. Report unfinished waits separately as lower bounds.
+
+Replay a dry spell and a windfall. Could the unlucky player still progress or change plans? Did the windfall open a new choice or make later choices irrelevant?
+
 ## Compare exports
 
 Use a short game-specific adapter to run the real simulation and emit two JSON Lines files outside the repo. One file represents each policy or build. Each line records a single boolean or finite numeric outcome. Use stable scenario labels for fixed conditions, strings for seeds and consistent units in metric names. Encode deterministic cases with a case ID as the seed. Include a failure flag when an outcome such as completion time is undefined. Compare conditional metrics separately on an explicitly labeled common subset and disclose exclusions.

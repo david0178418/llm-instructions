@@ -21,8 +21,14 @@ Pick a question that fits the weak moment. Try answering it by changing how exis
 
 For example, a defender always fires down the busiest lane. An earlier warning of a flanking attack might give them time to reposition. Alternatively, a scan could reveal the next attack while briefly drawing fire. The first idea rewards anticipation. The second asks whether the information is worth the danger. Choose according to the role the player came to inhabit.
 
+## Look for possibilities in existing rules
+
+- **Emergent solutions.** If a decoy attracts guards and weight opens a gate, can the player lure a guard onto the pressure plate? Try the same idea elsewhere. Can players infer the interaction, reproduce it and find uses beyond the intended solution? Preserve powerful discoveries that reward insight and leave other approaches worthwhile.
+- **Discovery through new abilities.** If revisiting familiar places is part of the appeal, return to one after gaining an ability. What clue might the player remember? Can they spot a new route or shortcut and use the ability to reach it? Check whether the trip pays off and how the ability helps in ordinary play.
+- **Temporary reversals.** When the hunted can briefly turn on their pursuers, play through the buildup, the opportunity and the return to danger. Can players recognize the opening, act on it and tell when to retreat? Judge whether its duration and frequency sustain the payoff.
+
 ## Check the idea
 
 Describe when the familiar response should still work and when the alternative should pay off. Compare the smallest promising change with the current encounter, including the cost of learning and operating it. During implementation, try it in play and [check what disappears without it](mastery.md#what-would-disappear-without-this-rule). For an evaluation, present the idea as a hypothesis. Drop it if the extra complexity buys little.
 
-These prompts adapt the categories in James West Jr.'s [Game Mechanic Compendium](https://compendium.tallmove.com/about) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). David Norman's [Game Mechanic Mixer](https://davidnorman.dev/game-mixer/) inspired the removal comparison. Its [catalog](https://davidnorman.dev/game-mixer/mechanics.md) offers optional examples. Treat suggested combinations as untested ideas.
+The table adapts the categories in James West Jr.'s [Game Mechanic Compendium](https://compendium.tallmove.com/about) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). David Norman's [Game Mechanic Mixer](https://davidnorman.dev/game-mixer/) inspired the removal comparison. Its [catalog](https://davidnorman.dev/game-mixer/mechanics.md) offers optional examples. [Gogna's illustrated mechanics](https://x.com/gognaa/status/2137959034422776174) inspired the prompts on interacting rules, discovery and reversals. Treat suggested combinations as untested ideas.

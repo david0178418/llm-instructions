@@ -10,7 +10,9 @@ Give the player, danger, rewards and scenery distinct visual roles. A muted scen
 
 For rigged 3D humanoids, consider the [OpenGame Game Character Database](https://github.com/opengamehq/game-character-database). Look for characters that fit the game's art direction. Check the [current license](https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md) for how you plan to distribute the game and its source files. Before adopting a character, check its silhouette and animation quality at play size and compare geometry and texture costs with the target hardware's budget. Optimize the model and keep only the animations the game uses.
 
-For machinery, inspect the silhouette and major forms with surface decoration hidden where practical. Can you tell what it does, how parts attach and move, where an operator fits if needed and how a tool or weapon is supplied? Watch the joints and clearances through the full action.
+For machinery, inspect the silhouette and major forms with surface decoration hidden where practical. Can you tell what it does, how parts attach and move, where an operator fits if needed and how a tool or weapon is supplied? Watch the joints and clearances through the full action. For [3D props and moving assemblies](mechanical-assets.md), check depth, pivots and clearance on the exported model.
+
+Give wear a physical cause when it suits the art direction. Polish sliding surfaces, chip paint around service latches and collect grime in sheltered recesses. Keep only detail that reads at play size.
 
 When producing related assets, reuse one short brief. Specify what stays fixed (reference, proportions, costume, palette, view, lighting, intended size), what changes (action and beat), and what the renderer supplies (shadows, particles, text). Check a sample in the game before commissioning variants. For sprite sheets, specify cell order, facing, clear gutters and complete silhouettes. Inspect actual crops, transparency, pivots, style drift, stray pixels and edge bleed against light and dark scenes.
 

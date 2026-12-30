@@ -18,7 +18,7 @@ The lead convenes three independent reviewer subagents for commercial passes and
 
 For a full game, give the controls and complete journey reviewer a [blind first pass](playtesting.md) in a fresh context where possible. Supply only the build, public player-facing information, target setup, launch instructions and neutral observation prompts. Before revealing the intended fantasy or the review brief below, collect their description of the experience and suspected omissions. Ask what they understood from the opening, what they chose to do and why. Disclose prior knowledge.
 
-Then share the exact build, brief, intended fantasy, platform order and a reproducible route with all reviewers. Have each independently identify missing capabilities in their area before comparing with the lead’s [completeness audit](completeness.md). Reuse captures and save fixtures across reviewers, labeled with the build, seed and input. Give each reviewer a distinct assignment and space to try a route outside the author's demonstration. Collect independent verdicts before sharing prior conclusions.
+Then share the exact build, brief, intended fantasy, platform order and a reproducible route with all reviewers. Have each independently identify which capabilities the game promises in their area and which are missing before comparing with the lead’s [completeness audit](completeness.md). Reuse captures and save fixtures across reviewers, labeled with the build, seed and input. Give each reviewer a distinct assignment and space to try a route outside the author's demonstration. Collect independent verdicts before sharing prior conclusions.
 
 | Assignment | Challenge |
 | --- | --- |
@@ -30,7 +30,7 @@ For a narrow repeat pass, split by relevant risks. An aiming repair might use po
 
 Use this short brief for each reviewer, filling in the assignment and evidence.
 
-> Review this build as a prospective paying player. Try to disprove that it meets the brief in your area. Show where play sustains or breaks the intended experience. Return your route, observations and anything still worth improving. Give the reproduction or timestamp, player impact and how to verify each fix. State whether it meets the bar, needs work or lacks evidence. Identify untested claims. Review only.
+> Review this build as a prospective paying player. Try to disprove that it meets the brief in your area. Choose checks that fit this game's genre, audience, mechanics, platform and creative direction. Respect intentional constraints. If something seems missing, explain which promised experience suffers in play. The absence of an optional technique alone is never a defect. Give the route or timestamp, player impact and how to verify each fix. State whether it meets the bar, needs work or lacks evidence. Identify untested claims. Review only.
 
 ## Close the loop
 

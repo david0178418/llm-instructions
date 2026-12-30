@@ -6,6 +6,7 @@ Listen at normal speed in the running build with the intended mix. Start before 
 
 - Listen while idle, exploring and interacting outside combat. Give locations a distinct ambient soundscape. Match contact sounds to material and weight, vary frequent repetitions and confirm consequential actions such as purchases or puzzle changes by ear.
 - Use related but distinguishable cues for navigation, denial, warnings, impacts, damage, power changes and rewards. Follow an action from input through its first acknowledgment to its consequence. A cannon can answer the trigger immediately while its distant impact arrives later.
+- For an impact that feels weak or late, listen separately for the onset that marks contact, the body that conveys weight and the tail that places it in the room. Try the same hit indoors and outside where relevant. In a rapid sequence, check whether overlapping tails bury the next strike or warning before adding more layers.
 - Repeat a decision in a dense mix. Can the player still distinguish a warning from allied fire and react in time? Compare with music or competing effects muted separately when possible. If lowering one layer reveals the warning, investigate masking before changing the encounter. Listen for narration pushing other sounds down and the mix returning cleanly afterward.
 
 ## Test adaptive music where the state changes

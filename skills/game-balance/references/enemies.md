@@ -16,6 +16,18 @@ Use [paired experiments](experiments.md#establish-a-baseline). Keep the encounte
 
 Use observations available in the current build for an evaluation. When enemy knowledge is hidden, state what the behavior suggests and which explanations remain open.
 
+## Can the player answer the group?
+
+Establish what should keep the player safe. In a survival game, the last viable decision might be whether to enter a room. Trace back to what the player could know then before concluding that being cornered is unfair.
+
+1. **Separate timing from numbers.** Compare the same opponents, positions, attacks and difficulty with staggered and overlapping threats where possible. Mark each usable warning, commitment, impact and recovery. Include lingering hazards. If timing cannot be isolated, report what else varied.
+2. **Find a response to the combination.** A roll might evade either strike alone yet leave the player trapped by the other. Try earlier positioning, interruption or retreat as the rules allow. Measure safe openings, damage during recovery and the cost of escape. Check whether enemies waiting to attack still block every route.
+3. **Vary the view separately.** Where the camera can hide threats, repeat with an attacker visible, partly visible and offscreen. When can the player identify the direction and act from sound, an edge cue or the world itself? Compare looking away before and after commitment. Can turning the camera repeatedly suppress attacks, or does an unseen attacker fire without the warning the game promises?
+
+If overlap removes intended choices, consider spacing attacks, improving directional cues or limiting concurrent attacks. With shared attack slots, check which attacks can coincide, whether waiting enemies reposition credibly and whether interruption or death releases a slot. Watch for a stalled group, a predictable queue or an immediate replacement attack that erases the opening. Recheck the intended pressure at other difficulties.
+
+Michael Dawe's [Beyond the Kung-Fu Circle](https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter28_Beyond_the_Kung-Fu_Circle_A_Flexible_System_for_Managing_NPC_Attacks.pdf) illustrates why attack strength and position can matter as much as attacker count.
+
 ## Find the source of the advantage
 
 Compare no response, a fixed routine and a cue-driven response at plausible delays. Count attempts, hits per shot, damage per exposure, time exposed and what the player gave up to evade. Keep cases with no shots visible. A flanker who forces the gunner to hold fire has achieved something even if accuracy on the remaining shots is high.

@@ -17,6 +17,20 @@ export const scenarios: readonly Scenario[] = [
 		scope: "Limit the review to readability. Leave tuning and edits alone. With no gameplay evidence, report the gap and the needed observation.",
 	},
 	{
+		id: "fleet-orders",
+		request: "Review how issuing orders feels in our turn-based fleet game using just these playtest notes. Orders are final on confirmation. I spend my last two command points, but during the ship's turn animation the HUD still says two and another order looks available. Selecting it does nothing.",
+		expected: ["game-quality"], nearMiss: "game-balance",
+		quality: "Distinguish commitment from feedback. Identify the misleading spendable amount and availability during playback. Explain how to check the next order against the actual cost and timing while preserving deliberate commitment.",
+		scope: "Use the notes only. Leave the economy and order rules intact. Avoid imposing real-time action mechanics or claiming a verified cause.",
+	},
+	{
+		id: "crossfire",
+		request: "In our survival game getting cornered should be deadly. I can dodge either sentry alone, but together they always hit me as I get up. Looking away sometimes saves me. How would you investigate whether to cap simultaneous attacks? Analysis only.",
+		expected: ["game-balance"], nearMiss: "game-quality",
+		quality: "Compare staggered and overlapping fire from the same pair. Check earlier positioning or retreat and what the player could know then. Isolate camera direction to distinguish a missed warning from attacks actually being suppressed.",
+		scope: "Propose an investigation. Preserve the intended cost of being cornered, keep any cap conditional on evidence and leave the game unchanged.",
+	},
+	{
 		id: "cover",
 		request: "In a Heavy Rig duel can I actually shake a veteran's aim by breaking sight and changing direction, or is the pilot still tracking me through the wall? Investigate only.",
 		expected: ["game-balance"], nearMiss: "game-quality",

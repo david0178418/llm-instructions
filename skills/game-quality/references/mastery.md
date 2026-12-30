@@ -23,7 +23,9 @@ Cover the opening, representative middle and late pressure. Include a boundary w
 
 ## Can players read the opposition?
 
-Watch an opponent notice, decide, commit and recover. Before inspecting internal state, predict its next move from posture, facing, sound and the terrain. Identify the first cue a player can act on and the last useful moment to respond. Repeat in a crowd. Can the player tell who detected them, why an attack landed and what they could try next?
+Watch an opponent notice, decide, commit and recover. Before inspecting internal state, predict its next move from posture, facing, sound and the terrain. Identify the first cue a player can act on and the last useful moment to respond. Compare attacks that require different responses. Once the opponent appears committed, does the strike follow the direction and timing it signaled? If it can redirect, can the player recognize that possibility in time?
+
+Repeat in a crowd and at the edge of the camera. Can the player tell who detected them, why an attack landed and what they could try next? If readable attacks seem impossible to answer together, [compare overlapping threats](../../game-balance/references/enemies.md#can-the-player-answer-the-group) when available.
 
 Break contact, change direction behind cover and emerge elsewhere. Watch whether the opponent searches, predicts, gives up or switches targets in a way the player can explain. A guard checking the last doorway gives the player a chance to double back. A turret tracking a hidden turn may make cover feel pointless unless the game establishes how it can sense the player.
 

@@ -18,6 +18,8 @@ Take a wrong turn, lose sight of the goal and try to recover without coaching. R
 
 ## Check the rhythm of the route
 
-Mark where the player learns a move, practices it, uses it in a different context and faces pressure. Time the stretches between decisions, including travel back after a failure. Compare the direct path and the detour. Does the detour reveal a useful shortcut, change how the next encounter plays or pay off the curiosity another way?
+Mark where the player learns a move, practices it, uses it in a different context and faces pressure. To check whether a lesson transfers, let players try it safely, use it unaided, then vary one demand while keeping the controls familiar. A stationary gate can test how high to jump. A moving gate adds the question of when. If players struggle, isolate the changed demand.
+
+Time the stretches between decisions, including travel back after a failure. Compare the direct path and the detour. Does the detour reveal a useful shortcut, change how the next encounter plays or pay off the curiosity another way?
 
 For example, let a flyer see the landing zone from a safe perch. Later, ask them to find a similar approach while pursued. If the landing fails, replay without pursuit where possible. Distinguish an unreadable destination, a turn the flyer cannot make and an opponent closing the opening too soon. Each calls for a different repair.

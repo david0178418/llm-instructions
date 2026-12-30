@@ -8,6 +8,8 @@ Translate a visual reference into observable qualities of the original work. Wha
 
 Give the player, danger, rewards and scenery distinct visual roles. A muted scene might reserve a bright accent for danger. A vivid scene might separate subjects with light and dark shapes. Check both a quiet moment and the busiest encounter at play size.
 
+For rigged 3D humanoids, consider the [OpenGame Game Character Database](https://github.com/opengamehq/game-character-database). Look for characters that fit the game's art direction. Check the [current license](https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md) for how you plan to distribute the game and its source files. Before adopting a character, check its silhouette and animation quality at play size and compare geometry and texture costs with the target hardware's budget. Optimize the model and keep only the animations the game uses.
+
 For machinery, inspect the silhouette and major forms with surface decoration hidden where practical. Can you tell what it does, how parts attach and move, where an operator fits if needed and how a tool or weapon is supplied? Watch the joints and clearances through the full action. For [3D props and moving assemblies](mechanical-assets.md), check depth, pivots and clearance on the exported model.
 
 Give wear a physical cause when it suits the art direction. Polish sliding surfaces, chip paint around service latches and collect grime in sheltered recesses. Keep only detail that reads at play size.

@@ -23,6 +23,8 @@ For example, a defender always fires down the busiest lane. An earlier warning o
 
 ## Look for possibilities in existing rules
 
+When an idea depends on combining actions, [check the order and resulting state](systems.md#check-ordered-interactions) before judging what new choices it opens.
+
 - **Emergent solutions.** If a decoy attracts guards and weight opens a gate, can the player lure a guard onto the pressure plate? Try the same idea elsewhere. Can players infer the interaction, reproduce it and find uses beyond the intended solution? Preserve powerful discoveries that reward insight and leave other approaches worthwhile.
 - **Discovery through new abilities.** If revisiting familiar places is part of the appeal, return to one after gaining an ability. What clue might the player remember? Can they spot a new route or shortcut and use the ability to reach it? Check whether the trip pays off and how the ability helps in ordinary play.
 - **Temporary reversals.** When the hunted can briefly turn on their pursuers, play through the buildup, the opportunity and the return to danger. Can players recognize the opening, act on it and tell when to retreat? Judge whether its duration and frequency sustain the payoff.

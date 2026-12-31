@@ -15,7 +15,14 @@ For the independent review, use a fresh context and send a neutral prompt before
 - **Opening.** Record what attracts attention in the first minute and what the player tries without coaching. Follow the opening until the player makes an informed choice on their own or gets stuck. What prepared them for that choice? Watch for guessing or simply following prompts. Note when the player's actions first deliver the fantasy. Use that timing to judge pacing without imposing a deadline.
 - **Learning.** Follow an error through feedback, retry and a different situation that calls for the same skill. Note persistent misunderstandings, discoveries, help, changes in strategy and whether the player can explain the outcome.
 - **Sustained play.** Watch ordinary stretches as well as highlights. Look for repeated interruptions, automation of the fun part, voluntary experimentation, abandoned mechanics, pacing changes and where the player chooses to retry, continue or stop.
-- **Return.** Where possible, observe a later session. Check what the player remembers, seeks out or avoids and whether new capabilities change their choices. Separate a scheduled revisit from a voluntary return. Respect a satisfying finite ending.
+
+## Return after a break
+
+Where possible, observe a later session after enough time for details to fade. Record the gap, the player's last goal and what changed while they were away. Let them resume without a recap from the observer. What do they remember, seek out or avoid? Watch the first independent decision, how long it takes and whether new capabilities change it. Distinguish recovering the controls, reconstructing a plan and finding a reason to act.
+
+For example, a player returns to a half-built railway. Do they follow the tracks, inspect waiting cargo or start a different line? Look for the first clue that helps them recover their plan. Afterward, ask what they wanted to do next and why.
+
+A scheduled return can show whether someone can resume. Only a voluntary return shows they chose to come back. Keep collecting a bonus separate from continuing to play. Respect a satisfying finite ending.
 
 ## Ask after observing
 

@@ -16,6 +16,13 @@
 - In Bun projects, run an appropriate available typecheck script (`check`, `check:types`, or `typecheck`) for code changes, plus checks relevant to changed behavior.
 - Never write tests unless they are high value: they must protect meaningful behavior or failure paths where a regression would matter, rather than mirror implementation or add coverage for its own sake. If there is any doubt whether a proposed test is high value, ask the owner before writing it and wait for an answer. This rule governs adding or modifying tests; continue running relevant existing checks.
 
+# Game Naming and Art Direction
+
+When creating games, including prototypes, draw names and visuals from what the player does and the specific world they inhabit. If a choice could carry over unchanged to several unrelated games, look for a more distinctive alternative. Avoid these recurring defaults and close variants unless the user requests them or the game's established direction calls for them.
+
+- **Names** — Kestrel, Meridian, Vesper, Rook, Pip and Warden. Avoid compounds built from Wake, Break, Tide, Ash, Cinder, Ember, Iron, Hollow, Crown or Dawn. Avoid drawing names from birds of prey, maritime terminology or celestial phenomena.
+- **Visuals** — Golden yellow `#FFCE42`, dark navy backgrounds with cyan and gold accents, red scarves or flowing red fabric, enormous suns, moons or eclipses, and chamfered UI panels.
+
 # Task Intent and Skill Routing
 
 - Distinguish investigation, implementation, and broader-goal planning by intent, not task size. Evaluation or reading a ticket does not authorize implementation. Ask if the distinction is materially unclear.

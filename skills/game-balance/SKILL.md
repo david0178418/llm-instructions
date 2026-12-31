@@ -1,6 +1,6 @@
 ---
 name: game-balance
-description: Investigate difficulty, perceived unfairness, enemy counterplay, player agency, dominant tactics, progression, economies, risk versus reward and the playability or variety of procedurally generated content. Use for balance reviews, tuning experiments and prototypes testing a tradeoff, challenge or counterplay. Skip prototypes about movement feel or visuals alone.
+description: Investigate difficulty, perceived unfairness, enemy counterplay, player agency, dominant tactics, risk versus reward, progression feasibility, economies, resource bottlenecks, reward incentives and the playability or variety of procedurally generated content. Use for balance reviews, tuning experiments and prototypes testing a tradeoff, challenge or counterplay. Skip prototypes about movement feel or visuals alone.
 ---
 
 # Game balance
@@ -21,24 +21,33 @@ When outcomes alone leave the cause unclear, [diagnose the rule](references/diag
 
 Trace the rules actually in effect from setup through resolution. Separate player input, AI policy, encounter composition and global modifiers. Verify the observed loadout, settings and starting state before changing a constant.
 
+### Combat and difficulty
+
 | Question | Try this | Measure |
 | --- | --- | --- |
-| Can skill turn a fight? | Compare standing still, a cheap repeated action and a timed response to a visible cue. Vary reaction delay and position. | Outcome, cost, margin for error, time from cue to commitment |
+| Can skill turn a fight? | Compare standing still, a cheap repeated action and a timed response to a perceptible cue. Vary reaction delay and position. | Outcome, cost, time from cue to commitment and margin for error, including [escape clearance](references/enemies.md#calculate-the-escape-margin) for evasive moves |
 | Is an enemy unfair? | [Trace what the opponent knows](references/enemies.md) during exposure, concealment and a change of direction. Repeat with the same weapons and different crews. | Reaction, tracking error, time to reacquire, actual hits and cost of responding |
 | Can the player answer a group? | [Compare staggered and overlapping attacks](references/enemies.md#can-the-player-answer-the-group) from the same opponents. Vary camera framing separately. | Usable warnings, viable responses to the combination, escape routes and damage during recovery |
 | Does aim assistance preserve control? | Where intended, [compare deliberate targeting and near misses](references/diagnosis.md#who-chose-the-target) on each relevant input. | Intended hits, unwanted target changes and the payoff for precise aim |
 | Where does difficulty jump? | Hold equipment and tactics fixed across neighboring tiers. Then use plausible gear for each tier. Isolate roster, pilot ability and damage modifiers. | Failure location, losses, duration, timeouts, worst maps |
-| Are generated runs playable and varied? | [Sweep seeds](references/generation.md) across supported setups. Follow legal paths through gates and try the same tactic on different layouts. | Unreachable goals, stranded states, repeated decisions and changes of strategy |
+
+### Decisions and progression
+
+| Question | Try this | Measure |
+| --- | --- | --- |
 | Is a choice worthwhile? | Compare the safest repeatable route, skipping the feature and using it well. Include a context where the apparent best choice should lose. | Opportunity cost, upside, bad outcomes and viable alternatives |
 | Does a combination crowd out alternatives? | [Isolate the interaction](references/experiments.md#isolate-an-interaction) and try another use of the same budget. | Added benefit, setup cost, new tactics and remaining alternatives |
-| Does the economy sustain meaningful choices? | [Trace each significant resource](references/experiments.md#trace-the-economy-over-time) through struggling and proficient play. | Income after costs, affordable alternatives, time to a useful purchase and unused surplus |
-| Do random rewards stall progress? | [Follow reward sequences](references/experiments.md#follow-reward-sequences) across comparable runs. | Waits for useful rewards, windfalls and options during a drought |
+| Can players reach a milestone in time? | [Work back through prerequisites](references/progression.md#work-back-from-the-goal) and [cross the threshold](references/progression.md#cross-a-threshold) on each relevant path. | First usable time, shortfall, choices still open and benefits granted |
+| Does the economy sustain meaningful choices? | [Trace each significant resource](references/progression.md#trace-the-economy-over-time) through struggling and proficient play. Try a supply interruption. | Income after costs, bottlenecks, affordable alternatives, time to a useful purchase and unused surplus |
+| Do rewards stall progress? | [Follow reward sequences](references/progression.md#follow-reward-sequences) through a drought or the last missing item. | Eligible opportunities, waits for useful rewards, windfalls and alternatives |
+| Does a reward encourage abandoning play? | [Compare genuine attempts with deliberate losses or inactivity](references/progression.md#compare-incentives) where rewarded. | Net progress, time spent, limits and the next viable decision |
 | Can a transition renew a benefit indefinitely? | [Check the reset rule](references/diagnosis.md#can-a-benefit-be-renewed) while reboarding, swapping gear or forms, reopening a menu or repeatedly cancelling an action. | Protection uptime, cooldowns, resources, targeting resets, costs avoided and objective progress |
-| Can a run recover? | Follow legal purchases, travel, failures and reloads into the next decision. Try the last affordable move. | Available work at arrival, debt, time to recover, irreversible losses and dead ends |
-
-For example, a player can afford a trip and still arrive penniless with no available work. Replay from a fresh save through arrival. Check local jobs, sellable equipment, retry and return travel before calling it a dead end. An obscure but viable escape may call for clearer guidance.
+| Can a run recover? | Follow legal purchases, travel, failures and reloads into the next decision. [Replay the last affordable move](references/progression.md#trace-the-economy-over-time) from a fresh save. | Available work at arrival, debt, time to recover, irreversible losses and dead ends |
+| Are generated runs playable and varied? | [Sweep seeds](references/generation.md) across supported setups. Follow legal paths through gates and try the same tactic on different layouts. | Unreachable goals, stranded states, repeated decisions and changes of strategy |
 
 ## Run and interpret
+
+For rules or notes alone, show the calculation, assumptions and first unresolved step. Explain which observation could change the conclusion. Use the following checks for playable comparisons within scope.
 
 1. Reproduce a representative case through ordinary controls. For comparisons across many situations, use the game's own simulation, seeded scenarios or recorded inputs. Follow [paired experiments](references/experiments.md) for setup, sampling and the optional [Bun comparison tool](scripts/compare.ts).
 2. Show where the result changes direction. Keep struggling players, optimal play, exploits and different difficulty settings visible separately. Averages can hide a punishing opener, a single enemy combination or an unwinnable seed.

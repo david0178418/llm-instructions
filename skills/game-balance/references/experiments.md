@@ -13,19 +13,7 @@
 
 When two effects could work together, compare matched starts with neither, each alone and both. Hold tactics steady and compare the benefit of adding the first effect with and without the second. Then try a tactic the combination enables. Check how players can assemble it in ordinary play and compare another use of the same time, slots or resources. A large payoff can reward discovery. Look for situations where choosing differently still pays.
 
-## Trace the economy over time
-
-For each significant resource in scope, identify what the player wants to use it for, how they earn it and what consumes it. Include compulsory costs, losses and conversions. From comparable starts, follow struggling and proficient play through early, middle and late milestones. Carry balances forward and record what the player can afford at each decision.
-
-Compare spending now with saving or buying something else. Follow each choice into play. What becomes possible and what did the player give up? Measure the time or repeated tasks needed to afford the next useful option. For example, two pilots each earn 100 credits for a contract. Light repairs leave one with 90 and heavy damage leaves the other with 10. Check whether the struggling pilot can change tactics or take other work before concluding they must grind.
-
-Look for purchases that crowd out every alternative, shortages that force repetition and resources that outlive their last useful purpose. Establish the effect on play. A stockpile may be a sensible reserve for a difficult trip. Obsolete parts that keep displacing useful rewards can stall progress.
-
-## Follow reward sequences
-
-When rewards vary by chance, define what counts as useful for the player's goal and how long to observe each run. Keep rewards in order. Alongside the average payout, report typical and longest waits in time or eligible opportunities, how many runs yielded nothing useful and how much rare windfalls contributed. Report unfinished waits separately as lower bounds.
-
-Replay a dry spell and a windfall. Could the unlucky player still progress or change plans? Did the windfall open a new choice or make later choices irrelevant?
+Where the payoff comes later, [carry the consequences forward](progression.md) to the next milestone, purchase or reward.
 
 ## Compare exports
 

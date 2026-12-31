@@ -16,6 +16,14 @@ Use [paired experiments](experiments.md#establish-a-baseline). Keep the encounte
 
 Use observations available in the current build for an evaluation. When enemy knowledge is hidden, state what the behavior suggests and which explanations remain open.
 
+## Calculate the escape margin
+
+When evasion depends on leaving a danger area, identify the first usable warning, the first damaging instant and what counts as contact. Subtract plausible reaction and movement startup from the available time. Measure how far the player can move clear in the time left, accounting for the actual collision shapes. For a moving or lingering attack, check the whole damaging interval.
+
+Suppose a stationary blast hits if the player's center is at most 4 m from the origin. A player starting 3 m away needs **more than** 1 m of outward travel. Running directly away at 5 m/s for 200 ms puts the player exactly on the edge, still in danger. Another 20 ms gives 0.1 m of clearance. Try just before, at and after contact using the game's simulation steps.
+
+David Norman's [attack diagram](https://davidnorman.dev/game-one-pagers/combat/) illustrates the timing calculation. Check how acceleration, obstacles and facing change the result in play. A possible escape on paper still needs a perceptible cue and a feasible response on the intended controls.
+
 ## Can the player answer the group?
 
 Establish what should keep the player safe. In a survival game, the last viable decision might be whether to enter a room. Trace back to what the player could know then before concluding that being cornered is unfair.

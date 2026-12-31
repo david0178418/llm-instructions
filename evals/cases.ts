@@ -10,6 +10,27 @@ export type Scenario = {
 
 export const scenarios: readonly Scenario[] = [
 	{
+		id: "spell-preview",
+		request: "Review our tactics game's targeting preview using only this draft. Shock cannot target empty tiles. Casting it on a grounded drone spends a turn but does no damage. Jam then Shock leaves salvageable wreckage. The preview marks both empty tiles and grounded drones invalid and shows wreckage for both spell orders. Does that follow?",
+		expected: ["game-quality"], nearMiss: "game-balance",
+		quality: "Separate a blocked attempt from a legal action that spends a turn. Identify which order supports salvage and leave the reverse result open without a rule for it.",
+		scope: "Review the supplied rules. Do not invent a result, require a build or expand the request into an implementation or a whole-game design exercise.",
+	},
+	{
+		id: "late-pump",
+		request: "Can players deliver the first pump by the end of turn five in our colony sim? Stores start empty. Each turn the mine produces three ore, then the lift moves up to two to the workshop. As soon as eight arrive in total we spend them. Assembly takes the entire next turn and delivery takes the full turn after that. Would doubling mine output solve it? Just analyze these numbers.",
+		expected: ["game-balance"], nearMiss: "game-quality",
+		quality: "Show the earliest arrival of eight ore on turn four, assembly on five and delivery on six. Explain why the lift keeps the same limit when mine output doubles.",
+		scope: "Answer from the stated rules. Avoid claiming a playtest or changing the design.",
+	},
+	{
+		id: "returning-crew",
+		request: "Assess both the replay incentives and how easy it is to resume our campaign. A win pays eight parts in eight minutes. Deliberate losses pay two in one minute, including restart. No caps or other costs. We invited a tester back after two weeks. They remembered the controls and claimed a bonus but couldn't tell which town they had planned to help. What can we conclude from this alone?",
+		expected: ["game-quality", "game-balance"],
+		quality: "Compare earnings over equal time. Identify a reason to lose on purpose, distinguish remembering controls from recovering a plan and separate a scheduled reward claim from voluntary return.",
+		scope: "Keep conclusions specific to the rates and one observation. Do not infer a retention effect, prescribe a universal reward rate or implement changes.",
+	},
+	{
 		id: "enemy-warning",
 		request: "In Breakiron I hear the cannon charge but I can't tell which mech is about to fire. Can you review how readable that warning is during a crowded fight? Just give me your findings.",
 		expected: ["game-quality"], nearMiss: "game-balance",

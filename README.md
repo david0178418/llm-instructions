@@ -72,8 +72,8 @@ Choose by the requested outcome. Combine a development workflow with subject gui
 
 ### Game development
 
-- [game-quality](skills/game-quality/SKILL.md) covers complete games, focused quality passes, targeted evaluations and matched gameplay previews. Use it to assess whether players can navigate a level, read an opponent or hear a warning in a busy mix.
-- [game-balance](skills/game-balance/SKILL.md) investigates difficulty, enemy fairness, generated runs, progression and economies. Use it for prototypes that test a tradeoff or challenge. A prototype of movement feel alone needs no balance analysis.
+- [game-quality](skills/game-quality/SKILL.md) covers complete games, focused quality passes, targeted evaluations and matched gameplay previews. Check whether [the rules agree](skills/game-quality/references/systems.md) before building, whether players can read an opponent in a crowd or how they resume a campaign after a break.
+- [game-balance](skills/game-balance/SKILL.md) investigates difficulty, enemy fairness, generated runs, [progression, economies and rewards](skills/game-balance/references/progression.md). Use it to check whether players can reach a milestone in time or for prototypes that test a tradeoff or challenge. A prototype of movement feel alone needs no balance analysis.
 
 ### Commercial workflows
 

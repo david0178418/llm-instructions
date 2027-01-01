@@ -14,21 +14,7 @@ Identify who owns the total, what changes it and whether the player needs to rea
 
 After choosing a branch, earn more, repeat confirmation and reload where supported. Does the intended number of benefits survive? Do locked alternatives stay closed for the right character, party or run? Check the next legitimate reset too.
 
-## Trace the economy over time
-
-For each significant resource in scope, identify what the player wants to use it for, how they earn it and what consumes it. Include compulsory costs, losses and conversions. From comparable starts, follow struggling and proficient play through early, middle and late milestones. Carry balances forward and record what the player can afford at each decision.
-
-Compare spending now with saving or buying something else. Follow each choice into play. What becomes possible and what did the player give up? Measure the time or repeated tasks needed to afford the next useful option. For example, two pilots each earn 100 credits for a contract. Light repairs leave one with 90 and heavy damage leaves the other with 10. Check whether the struggling pilot can change tactics or take other work before concluding they must grind.
-
-Look for purchases that crowd out every alternative, shortages that force repetition and resources that outlive their last useful purpose. Establish the effect on play. A stockpile may be a sensible reserve for a difficult trip.
-
-A player can afford a trip and still arrive penniless. Replay from a fresh save through arrival. Check local jobs, sellable equipment, retry and return travel before calling it a dead end. An obscure but viable escape may call for clearer guidance.
-
-### Find the bottleneck
-
-Follow one unit from production through transport and storage to consumption. Record starting stock and capacity at each store, actual rates in consistent units, conversion yields and competing uses. Interrupt one link where possible. Which store fills or empties first, when does output change and what can the player do about it?
-
-For example, a refinery feeds an empty 10 L tank at 5 L/min. A pump delivers 3 L/min to a generator that can burn 4 L/min. With continuous flow, the tank fills in five minutes while the generator runs below capacity. Leave the pump off from the start and the tank fills in two minutes. For batches, step through arrivals and departures in order. Check what pauses, spills or backs up at capacity and how production resumes.
+For purchases, supply chains and recovery after a loss, [trace the economy over time](economy.md#trace-the-economy-over-time).
 
 ## Follow reward sequences
 
@@ -49,4 +35,4 @@ Where losses or absence pay, compare progress toward the same goal over the same
 
 These comparisons can reveal an incentive. Claims about voluntary return need observations of players over time.
 
-David Norman's [progression](https://davidnorman.dev/game-one-pagers/progression/) and [resource flow](https://davidnorman.dev/game-one-pagers/economy/) examples and Leo Lee's [retention prompts](https://x.com/leolee_log/status/2138731920565702669) suggest questions to investigate. Use the game's own rules and targets.
+David Norman's [progression](https://davidnorman.dev/game-one-pagers/progression/) example and Leo Lee's [retention prompts](https://x.com/leolee_log/status/2138731920565702669) suggest questions to investigate. Use the game's own rules and targets.
